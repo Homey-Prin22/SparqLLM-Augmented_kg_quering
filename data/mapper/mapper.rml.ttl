@@ -1,0 +1,243 @@
+@prefix rml: <http://semweb.mmlab.be/ns/rml#> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ql: <http://semweb.mmlab.be/ns/ql#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt#> .
+@prefix semioe: <http://w3id.org/semioe#> .
+@prefix ddo: <https://www.semanticdesktop.org/ontologies/2011/10/05/ddo/v1.0/#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix schema: <http://schema.org/> .
+@prefix ioeT: <urn:ioeThesis/> .
+
+# Mapping for ObservableProperty
+<http://example.org/ObservablePropertyMapping> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "{csv_file_path}" ;  # Path to the CSV file containing the observable property data
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "urn:ioet:observableProperty/{property}" ;
+        rr:class sosa:ObservableProperty
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate foaf:name ;
+        rr:objectMap [
+            rml:reference "property" ;
+            rr:termType rr:Literal
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qudt:unit ;
+        rr:objectMap [
+            rml:reference "unit" ;
+            rr:termType rr:Literal
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:isObservedBy ;
+        rr:objectMap [
+            rr:template "urn:ioet:sensor/{register_name}"
+        ]
+    ] .
+
+# Mapping for Observations
+<http://example.org/ObservationMapping> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "{csv_file_path}" ;  # Path to the CSV file containing observation data
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "urn:ioet:observation/{device_id}/{register_name}/{data_rilevazione}" ;
+        rr:class sosa:Observation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:madeBySensor ;
+        rr:objectMap [
+            rr:template "urn:ioet:sensor/{register_name}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:observedProperty ;
+        rr:objectMap [
+            rr:template "urn:ioet:observableProperty/{property}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:resultTime ;
+        rr:objectMap [
+            rml:reference "data_rilevazione" ;
+            rr:datatype xsd:dateTime
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ioeT:quality ;
+        rr:objectMap [
+            rml:reference "quality" ;
+            rr:termType rr:Literal
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:hasResult ;
+        rr:objectMap [
+            rr:template "urn:ioet:result/{measurement}"
+        ]
+    ] .
+
+# Mapping for Results
+<http://example.org/ResultMapping> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "{csv_file_path}" ;  # Path to the CSV file containing result data
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "urn:ioet:result/{measurement}" ;
+        rr:class sosa:Result
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:hasSimpleResult ;
+        rr:objectMap [
+            rml:reference "measurement" ;
+            rr:datatype  xsd:double
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:isResultOf ;
+        rr:objectMap [
+            rr:template "urn:ioet:observation/{device_id}/{register_name}/{data_rilevazione}"
+        ]
+    ] .
+
+# Mapping for Sensors
+<http://example.org/SensorMapping> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "{csv_file_path}" ;  # Path to the CSV file containing sensor data
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "urn:ioet:sensor/{register_name}" ;
+        rr:class sosa:Sensor
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:observes ;
+        rr:objectMap [
+            rr:template "urn:ioet:observableProperty/{property}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:madeObservation ;
+        rr:objectMap [
+            rr:template "urn:ioet:observation/{device_id}/{register_name}/{data_rilevazione}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate foaf:name ;
+        rr:objectMap [
+            rml:reference "register_name" ;
+            rr:termType rr:Literal
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:isHostedBy ;
+        rr:objectMap [
+            rr:template "urn:ioet:platform/{device_id}"
+        ]
+    ] .
+
+# Mapping for Platforms
+<http://example.org/PlatformMapping> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "{csv_file_path}" ;  # Path to the CSV file containing platform data
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "urn:ioet:platform/{device_id}" ;
+        rr:class sosa:Platform
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:hosts ;
+        rr:objectMap [
+            rr:template "urn:ioet:sensor/{register_name}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate semioe:includedIn ;
+        rr:objectMap [
+            rr:template "urn:ioet:smartObject/{data_provider}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ddo:deviceID ;
+        rr:objectMap [
+            rml:reference "device_id" ;
+            rr:termType rr:Literal
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ddo:macAddress ;
+        rr:objectMap [
+            rml:reference "mac_address" ;
+            rr:termType rr:Literal
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ioeT:serialNumber ;
+        rr:objectMap [
+            rml:reference "serial_number" ;
+            rr:termType rr:Literal
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate foaf:name ;
+        rr:objectMap [
+            rml:reference "device_name" ;
+            rr:termType rr:Literal
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ioeT:productType ;
+        rr:objectMap [
+            rml:reference "product_type" ;
+            rr:termType rr:Literal
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ioeT:manufacturer ;
+        rr:objectMap [
+            rml:reference "manufacturer" ;
+            rr:termType rr:Literal
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ioeT:deviceCategory ;
+        rr:objectMap [
+            rml:reference "device_category" ;
+            rr:termType rr:Literal
+        ]
+    ] .
+
+# Mapping for Smart Objects
+<http://example.org/SmartObjectMapping> a rr:TriplesMap ;
+    rml:logicalSource [
+        rml:source "{csv_file_path}" ;  # Path to the CSV file containing smart object data
+        rml:referenceFormulation ql:CSV
+    ] ;
+    rr:subjectMap [
+        rr:template "urn:ioet:smartObject/{data_provider}" ;
+        rr:class semioe:SmartObject
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate foaf:name ;
+        rr:objectMap [
+            rml:reference "data_provider" ;
+            rr:termType rr:Literal
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ioeT:includes ;
+        rr:objectMap [
+            rr:template "urn:ioet:platform/{device_id}"
+        ]
+    ] .

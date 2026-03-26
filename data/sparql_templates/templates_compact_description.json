@@ -1,0 +1,1574 @@
+[
+    {
+        "Query": "SELECT ?date ?time ?quality ?name ?measuredValue ?sensorName ?macAddress ?serialNumber  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation.  BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time). ?observation ioeT:quality ?quality.  ?observation sosa:observedProperty ?observableProperty. ?observableProperty foaf:name ?name.  ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.   ?sensor foaf:name ?sensorName.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:serialNumber ?serialNumber.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the date, time, quality, name, measured value, sensor name, mac address, and serial number of the observation"
+    },
+    {
+        "Query": "SELECT ?date ?quality ?name ?unit ?measuredValue ?macAddress ?platformName ?smartObjectName  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation sosa:observedProperty ?observableProperty.?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date). ?observation ioeT:quality ?quality.   ?observableProperty foaf:name ?name.   ?observableProperty qudt:unit ?unit.  ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.    ?platform ddo:macAddress ?macAddress.    ?platform foaf:name ?platformName.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the date, quality, name, unit, measured value, mac address, platform name, and smart object name of the observation"
+    },
+    {
+        "Query": "SELECT ?resultTime ?date ?quality ?name ?unit ?sensorName ?platformName ?smartObjectName  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation sosa:observedProperty ?observableProperty.?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date). ?observation ioeT:quality ?quality.   ?observableProperty foaf:name ?name.   ?observableProperty qudt:unit ?unit.   ?sensor foaf:name ?sensorName.    ?platform foaf:name ?platformName.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the result time, date, quality, name, unit, sensor name, platform name, and smart object name of the observation"
+    },
+    {
+        "Query": "SELECT ?date ?time ?quality ?name ?unit ?measuredValue ?deviceCategory ?smartObjectName  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation sosa:observedProperty ?observableProperty.?observation a sosa:Observation.  BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time). ?observation ioeT:quality ?quality.   ?observableProperty foaf:name ?name.   ?observableProperty qudt:unit ?unit.  ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.    ?platform ioeT:deviceCategory ?deviceCategory.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the date, time, quality, name, unit, measured value, device category, and smart object name of the observation"
+    },
+    {
+        "Query": "SELECT ?resultTime ?date ?time ?quality ?measuredValue ?serialNumber ?deviceCategory ?platformName  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.   BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time). ?observation ioeT:quality ?quality.  ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.    ?platform ioeT:serialNumber ?serialNumber.    ?platform ioeT:deviceCategory ?deviceCategory.    ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the result time, date, time, quality, measured value, serial number, device category, and platform name of the observation"
+    },
+    {
+        "Query": "SELECT ?resultTime ?date ?unit ?measuredValue ?sensorName ?macAddress ?deviceCategory ?smartObjectName  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date). ?observation sosa:observedProperty ?observableProperty. ?observableProperty qudt:unit ?unit.  ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.   ?sensor foaf:name ?sensorName.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:deviceCategory ?deviceCategory.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the result time, date, unit, measured value, sensor name, mac address, device category, and smart object name of the observation"
+    },
+    {
+        "Query": "SELECT ?time ?name ?measuredValue ?sensorName ?macAddress ?serialNumber ?deviceCategory ?smartObjectName  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time). ?observation sosa:observedProperty ?observableProperty. ?observableProperty foaf:name ?name.  ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.   ?sensor foaf:name ?sensorName.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:serialNumber ?serialNumber.    ?platform ioeT:deviceCategory ?deviceCategory.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the time, name, measured value, sensor name, mac address, serial number, device category, and smart object name of the observation"
+    },
+    {
+        "Query": "SELECT ?resultTime ?date ?name ?unit ?measuredValue ?sensorName ?macAddress ?platformName  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation sosa:observedProperty ?observableProperty.?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observableProperty foaf:name ?name.   ?observableProperty qudt:unit ?unit.  ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.   ?sensor foaf:name ?sensorName.    ?platform ddo:macAddress ?macAddress.    ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the result time, date, name, unit, measured value, sensor name, mac address, and platform name of the observation"
+    },
+    {
+        "Query": "SELECT ?resultTime ?quality ?name ?unit ?measuredValue ?sensorName ?deviceCategory ?platformName  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation sosa:observedProperty ?observableProperty.?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.  ?observation ioeT:quality ?quality.   ?observableProperty foaf:name ?name.   ?observableProperty qudt:unit ?unit.  ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.   ?sensor foaf:name ?sensorName.    ?platform ioeT:deviceCategory ?deviceCategory.    ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the result time, quality, name, unit, measured value, sensor name, device category, and platform name of the observation"
+    },
+    {
+        "Query": "SELECT ?resultTime ?date ?time ?quality ?measuredValue ?serialNumber ?deviceCategory ?smartObjectName  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.   BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time). ?observation ioeT:quality ?quality.  ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.    ?platform ioeT:serialNumber ?serialNumber.    ?platform ioeT:deviceCategory ?deviceCategory.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the result time, date, time, quality, measured value, serial number, device category, and smart object name of the observation"
+    },
+    {
+        "Query": "SELECT ?resultTime ?quality ?name ?sensorName ?macAddress ?serialNumber ?deviceCategory ?platformName  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.  ?observation ioeT:quality ?quality.  ?observation sosa:observedProperty ?observableProperty. ?observableProperty foaf:name ?name.   ?sensor foaf:name ?sensorName.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:serialNumber ?serialNumber.    ?platform ioeT:deviceCategory ?deviceCategory.    ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the result time, quality, name, sensor name, mac address, serial number, device category, and platform name of the observation"
+    },
+    {
+        "Query": "SELECT ?date ?time ?quality ?name ?measuredValue ?serialNumber ?deviceCategory ?platformName  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation.  BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time). ?observation ioeT:quality ?quality.  ?observation sosa:observedProperty ?observableProperty. ?observableProperty foaf:name ?name.  ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.    ?platform ioeT:serialNumber ?serialNumber.    ?platform ioeT:deviceCategory ?deviceCategory.    ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the date, time, quality, name, measured value, serial number, device category, and platform name of the observation"
+    },
+    {
+        "Query": "SELECT ?resultTime ?date ?time ?quality ?sensorName ?macAddress ?serialNumber ?smartObjectName  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.   BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time). ?observation ioeT:quality ?quality.   ?sensor foaf:name ?sensorName.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:serialNumber ?serialNumber.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the result time, date, time, quality, sensor name, mac address, serial number, and smart object name of the observation"
+    },
+    {
+        "Query": "SELECT ?quality ?name ?unit ?measuredValue ?sensorName ?macAddress ?serialNumber ?platformName  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation sosa:observedProperty ?observableProperty.?observation a sosa:Observation. ?observation ioeT:quality ?quality.   ?observableProperty foaf:name ?name.   ?observableProperty qudt:unit ?unit.  ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.   ?sensor foaf:name ?sensorName.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:serialNumber ?serialNumber.    ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the quality, name, unit, measured value, sensor name, mac address, serial number, and platform name of the observation"
+    },
+    {
+        "Query": "SELECT ?resultTime ?time ?quality ?unit ?macAddress ?serialNumber ?platformName ?smartObjectName  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time). ?observation ioeT:quality ?quality.  ?observation sosa:observedProperty ?observableProperty. ?observableProperty qudt:unit ?unit.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:serialNumber ?serialNumber.    ?platform foaf:name ?platformName.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observation",
+        "Description": "show the result time, time, quality, unit, mac address, serial number, platform name, and smart object name of the observation"
+    },
+    {
+        "Query": "SELECT ?name ?observedProperty ?resultTime ?time ?quality ?macAddress ?serialNumber ?smartObjectName  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor foaf:name ?name. ?sensor sosa:observes ?observedProperty.  ?observation sosa:resultTime ?resultTime.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?observation ioeT:quality ?quality.   ?platform ddo:macAddress ?macAddress.   ?platform ioeT:serialNumber ?serialNumber.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the name, observed property, result time, time, quality, mac address, serial number, and smart object name of the sensor"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?date ?time ?quality ?macAddress ?deviceCategory ?platformName ?smartObjectName  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor sosa:observes ?observedProperty.   BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?observation ioeT:quality ?quality.   ?platform ddo:macAddress ?macAddress.   ?platform ioeT:deviceCategory ?deviceCategory.   ?platform foaf:name ?platformName.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the observed property, date, time, quality, mac address, device category, platform name, and smart object name of the sensor"
+    },
+    {
+        "Query": "SELECT ?name ?date ?quality ?macAddress ?serialNumber ?deviceCategory ?manufacturer ?productType  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor foaf:name ?name.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation ioeT:quality ?quality.   ?platform ddo:macAddress ?macAddress.   ?platform ioeT:serialNumber ?serialNumber.   ?platform ioeT:deviceCategory ?deviceCategory.   ?platform ioeT:manufacturer ?manufacturer.   ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the name, date, quality, mac address, serial number, device category, manufacturer, and product type of the sensor"
+    },
+    {
+        "Query": "SELECT ?name ?observedProperty ?date ?quality ?macAddress ?serialNumber ?deviceCategory ?platformName  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor foaf:name ?name. ?sensor sosa:observes ?observedProperty.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation ioeT:quality ?quality.   ?platform ddo:macAddress ?macAddress.   ?platform ioeT:serialNumber ?serialNumber.   ?platform ioeT:deviceCategory ?deviceCategory.   ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the name, observed property, date, quality, mac address, serial number, device category, and platform name of the sensor"
+    },
+    {
+        "Query": "SELECT ?name ?observedProperty ?resultTime ?date ?quality ?platformName ?manufacturer ?smartObjectName  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor foaf:name ?name. ?sensor sosa:observes ?observedProperty.  ?observation sosa:resultTime ?resultTime.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation ioeT:quality ?quality.   ?platform foaf:name ?platformName.   ?platform ioeT:manufacturer ?manufacturer.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the name, observed property, result time, date, quality, platform name, manufacturer, and smart object name of the sensor"
+    },
+    {
+        "Query": "SELECT ?name ?resultTime ?date ?macAddress ?platformName ?manufacturer ?productType ?smartObjectName  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor foaf:name ?name.  ?observation sosa:resultTime ?resultTime.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?platform ddo:macAddress ?macAddress.   ?platform foaf:name ?platformName.   ?platform ioeT:manufacturer ?manufacturer.   ?platform ioeT:productType ?productType.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the name, result time, date, mac address, platform name, manufacturer, product type, and smart object name of the sensor"
+    },
+    {
+        "Query": "SELECT ?resultTime ?date ?time ?quality ?macAddress ?serialNumber ?deviceCategory ?manufacturer  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor.  ?observation sosa:resultTime ?resultTime.    BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?observation ioeT:quality ?quality.   ?platform ddo:macAddress ?macAddress.   ?platform ioeT:serialNumber ?serialNumber.   ?platform ioeT:deviceCategory ?deviceCategory.   ?platform ioeT:manufacturer ?manufacturer.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the result time, date, time, quality, mac address, serial number, device category, and manufacturer of the sensor"
+    },
+    {
+        "Query": "SELECT ?name ?observedProperty ?date ?time ?serialNumber ?deviceCategory ?platformName ?smartObjectName  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor foaf:name ?name. ?sensor sosa:observes ?observedProperty.   BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?platform ioeT:serialNumber ?serialNumber.   ?platform ioeT:deviceCategory ?deviceCategory.   ?platform foaf:name ?platformName.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the name, observed property, date, time, serial number, device category, platform name, and smart object name of the sensor"
+    },
+    {
+        "Query": "SELECT ?date ?time ?macAddress ?deviceCategory ?platformName ?manufacturer ?productType ?smartObjectName  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor.   BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?platform ddo:macAddress ?macAddress.   ?platform ioeT:deviceCategory ?deviceCategory.   ?platform foaf:name ?platformName.   ?platform ioeT:manufacturer ?manufacturer.   ?platform ioeT:productType ?productType.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the date, time, mac address, device category, platform name, manufacturer, product type, and smart object name of the sensor"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?resultTime ?date ?time ?macAddress ?deviceCategory ?manufacturer ?productType  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor sosa:observes ?observedProperty.  ?observation sosa:resultTime ?resultTime.    BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?platform ddo:macAddress ?macAddress.   ?platform ioeT:deviceCategory ?deviceCategory.   ?platform ioeT:manufacturer ?manufacturer.   ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the observed property, result time, date, time, mac address, device category, manufacturer, and product type of the sensor"
+    },
+    {
+        "Query": "SELECT ?name ?date ?quality ?serialNumber ?platformName ?manufacturer ?productType ?smartObjectName  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor foaf:name ?name.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation ioeT:quality ?quality.   ?platform ioeT:serialNumber ?serialNumber.   ?platform foaf:name ?platformName.   ?platform ioeT:manufacturer ?manufacturer.   ?platform ioeT:productType ?productType.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the name, date, quality, serial number, platform name, manufacturer, product type, and smart object name of the sensor"
+    },
+    {
+        "Query": "SELECT ?name ?observedProperty ?date ?time ?serialNumber ?deviceCategory ?productType ?smartObjectName  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor foaf:name ?name. ?sensor sosa:observes ?observedProperty.   BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?platform ioeT:serialNumber ?serialNumber.   ?platform ioeT:deviceCategory ?deviceCategory.   ?platform ioeT:productType ?productType.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the name, observed property, date, time, serial number, device category, product type, and smart object name of the sensor"
+    },
+    {
+        "Query": "SELECT ?name ?date ?time ?quality ?serialNumber ?platformName ?manufacturer ?productType  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor foaf:name ?name.   BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?observation ioeT:quality ?quality.   ?platform ioeT:serialNumber ?serialNumber.   ?platform foaf:name ?platformName.   ?platform ioeT:manufacturer ?manufacturer.   ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the name, date, time, quality, serial number, platform name, manufacturer, and product type of the sensor"
+    },
+    {
+        "Query": "SELECT ?name ?observedProperty ?date ?time ?macAddress ?platformName ?manufacturer ?productType  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor foaf:name ?name. ?sensor sosa:observes ?observedProperty.   BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?platform ddo:macAddress ?macAddress.   ?platform foaf:name ?platformName.   ?platform ioeT:manufacturer ?manufacturer.   ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the name, observed property, date, time, mac address, platform name, manufacturer, and product type of the sensor"
+    },
+    {
+        "Query": "SELECT ?name ?date ?time ?quality ?serialNumber ?deviceCategory ?platformName ?productType  WHERE { ?observation sosa:resultTime ?dateTime.?sensor sosa:isHostedBy ?platform.?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor foaf:name ?name.   BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?observation ioeT:quality ?quality.   ?platform ioeT:serialNumber ?serialNumber.   ?platform ioeT:deviceCategory ?deviceCategory.   ?platform foaf:name ?platformName.   ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "sensor",
+        "Description": "show the name, date, time, quality, serial number, device category, platform name, and product type of the sensor"
+    },
+    {
+        "Query": "SELECT ?sensorName ?unit ?deviceCategory ?manufacturer ?productType  WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?platform ioeT:deviceCategory ?deviceCategory.  ?platform ioeT:manufacturer ?manufacturer.  ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the sensor name, unit, device category, manufacturer, and product type of the platform"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?unit ?deviceCategory ?name ?smartObjectName  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?platform ioeT:deviceCategory ?deviceCategory.  ?platform foaf:name ?name.  ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the serial number, unit, device category, name, and smart object name of the platform"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?sensorName ?unit ?deviceCategory ?manufacturer  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.  ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?platform ioeT:deviceCategory ?deviceCategory.  ?platform ioeT:manufacturer ?manufacturer.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the serial number, sensor name, unit, device category, and manufacturer of the platform"
+    },
+    {
+        "Query": "SELECT ?sensorName ?observedProperty ?name ?manufacturer ?smartObjectName  WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.  ?platform foaf:name ?name.  ?platform ioeT:manufacturer ?manufacturer.  ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the sensor name, observed property, name, manufacturer, and smart object name of the platform"
+    },
+    {
+        "Query": "SELECT ?macAddress ?sensorName ?unit ?manufacturer ?productType  WHERE { ?platform a sosa:Platform. ?platform ddo:macAddress ?macAddress.  ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?platform ioeT:manufacturer ?manufacturer.  ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the mac address, sensor name, unit, manufacturer, and product type of the platform"
+    },
+    {
+        "Query": "SELECT ?macAddress ?serialNumber ?sensorName ?unit ?smartObjectName  WHERE { ?platform a sosa:Platform. ?platform ddo:macAddress ?macAddress.  ?platform ioeT:serialNumber ?serialNumber.  ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the mac address, serial number, sensor name, unit, and smart object name of the platform"
+    },
+    {
+        "Query": "SELECT ?macAddress ?serialNumber ?sensorName ?productType ?smartObjectName  WHERE { ?platform a sosa:Platform. ?platform ddo:macAddress ?macAddress.  ?platform ioeT:serialNumber ?serialNumber.  ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?platform ioeT:productType ?productType.  ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the mac address, serial number, sensor name, product type, and smart object name of the platform"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?sensorName ?observedProperty ?productType ?smartObjectName  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.  ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.  ?platform ioeT:productType ?productType.  ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the serial number, sensor name, observed property, product type, and smart object name of the platform"
+    },
+    {
+        "Query": "SELECT ?macAddress ?sensorName ?unit ?name ?manufacturer  WHERE { ?platform a sosa:Platform. ?platform ddo:macAddress ?macAddress.  ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?platform foaf:name ?name.  ?platform ioeT:manufacturer ?manufacturer.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the mac address, sensor name, unit, name, and manufacturer of the platform"
+    },
+    {
+        "Query": "SELECT ?macAddress ?name ?manufacturer ?productType ?smartObjectName  WHERE { ?platform a sosa:Platform. ?platform ddo:macAddress ?macAddress.  ?platform foaf:name ?name.  ?platform ioeT:manufacturer ?manufacturer.  ?platform ioeT:productType ?productType.  ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the mac address, name, manufacturer, product type, and smart object name of the platform"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?observedProperty ?deviceCategory ?productType ?smartObjectName  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.  ?platform ioeT:deviceCategory ?deviceCategory.  ?platform ioeT:productType ?productType.  ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the serial number, observed property, device category, product type, and smart object name of the platform"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?sensorName ?observedProperty ?unit ?deviceCategory  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.  ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?platform ioeT:deviceCategory ?deviceCategory.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the serial number, sensor name, observed property, unit, and device category of the platform"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?observedProperty ?unit ?deviceCategory ?name  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?platform ioeT:deviceCategory ?deviceCategory.  ?platform foaf:name ?name.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the serial number, observed property, unit, device category, and name of the platform"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?sensorName ?observedProperty ?manufacturer ?productType  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.  ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.  ?platform ioeT:manufacturer ?manufacturer.  ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the serial number, sensor name, observed property, manufacturer, and product type of the platform"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?sensorName ?name ?manufacturer ?productType  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.  ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?platform foaf:name ?name.  ?platform ioeT:manufacturer ?manufacturer.  ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "platform",
+        "Description": "show the serial number, sensor name, name, manufacturer, and product type of the platform"
+    },
+    {
+        "Query": "SELECT ?name ?macAddress ?serialNumber ?deviceCategory ?platformName  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:serialNumber ?serialNumber.    ?platform ioeT:deviceCategory ?deviceCategory.    ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": " show the name, mac address, serial number, device category, and platform name of the observable property"
+    },
+    {
+        "Query": "SELECT ?unit ?serialNumber ?platformName ?productType ?smartObjectName  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty. ?observableProperty qudt:unit ?unit.    ?platform ioeT:serialNumber ?serialNumber.    ?platform foaf:name ?platformName.    ?platform ioeT:productType ?productType.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": "show the unit, serial number, platform name, product type, and smart object name of the observable property"
+    },
+    {
+        "Query": "SELECT ?name ?unit ?serialNumber ?platformName ?productType  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.  ?observableProperty qudt:unit ?unit.    ?platform ioeT:serialNumber ?serialNumber.    ?platform foaf:name ?platformName.    ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": "show the name, unit, serial number, platform name, and product type of the observable property"
+    },
+    {
+        "Query": "SELECT ?name ?unit ?macAddress ?serialNumber ?platformName  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.  ?observableProperty qudt:unit ?unit.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:serialNumber ?serialNumber.    ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": "show the name, unit, mac address, serial number, and platform name of the observable property"
+    },
+    {
+        "Query": "SELECT ?unit ?macAddress ?serialNumber ?deviceCategory ?platformName  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty. ?observableProperty qudt:unit ?unit.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:serialNumber ?serialNumber.    ?platform ioeT:deviceCategory ?deviceCategory.    ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": "show the unit, mac address, serial number, device category, and platform name of the observable property"
+    },
+    {
+        "Query": "SELECT ?sensorName ?macAddress ?deviceCategory ?productType ?smartObjectName  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.  ?sensor foaf:name ?sensorName.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:deviceCategory ?deviceCategory.    ?platform ioeT:productType ?productType.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": "show the sensor name, mac address, device category, product type, and smart object name of the observable property"
+    },
+    {
+        "Query": "SELECT ?name ?unit ?sensorName ?serialNumber ?smartObjectName  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.  ?observableProperty qudt:unit ?unit.   ?sensor foaf:name ?sensorName.    ?platform ioeT:serialNumber ?serialNumber.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": " show the name, unit, sensor name, serial number, and smart object name of the observable property"
+    },
+    {
+        "Query": "SELECT ?macAddress ?serialNumber ?platformName ?manufacturer ?productType  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ddo:macAddress ?macAddress.    ?platform ioeT:serialNumber ?serialNumber.    ?platform foaf:name ?platformName.    ?platform ioeT:manufacturer ?manufacturer.    ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": "show the mac address, serial number, platform name, manufacturer, and product type of the observable property"
+    },
+    {
+        "Query": "SELECT ?unit ?sensorName ?macAddress ?manufacturer ?productType  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty. ?observableProperty qudt:unit ?unit.   ?sensor foaf:name ?sensorName.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:manufacturer ?manufacturer.    ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": "show the unit, sensor name, mac address, manufacturer, and product type of the observable property"
+    },
+    {
+        "Query": "SELECT ?unit ?sensorName ?macAddress ?serialNumber ?productType  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty. ?observableProperty qudt:unit ?unit.   ?sensor foaf:name ?sensorName.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:serialNumber ?serialNumber.    ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": "show the unit, sensor name, mac address, serial number, and product type of the observable property"
+    },
+    {
+        "Query": "SELECT ?sensorName ?macAddress ?serialNumber ?deviceCategory ?productType  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.  ?sensor foaf:name ?sensorName.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:serialNumber ?serialNumber.    ?platform ioeT:deviceCategory ?deviceCategory.    ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": " show the sensor name, mac address, serial number, device category, and product type of the observable property"
+    },
+    {
+        "Query": "SELECT ?name ?unit ?macAddress ?productType ?smartObjectName  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.  ?observableProperty qudt:unit ?unit.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:productType ?productType.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": "show the name, unit, mac address, product type, and smart object name of the observable property"
+    },
+    {
+        "Query": "SELECT ?unit ?platformName ?manufacturer ?productType ?smartObjectName  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty. ?observableProperty qudt:unit ?unit.    ?platform foaf:name ?platformName.    ?platform ioeT:manufacturer ?manufacturer.    ?platform ioeT:productType ?productType.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": "show the unit, platform name, manufacturer, product type, and smart object name of the observable property"
+    },
+    {
+        "Query": "SELECT ?name ?unit ?sensorName ?platformName ?smartObjectName  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.  ?observableProperty qudt:unit ?unit.   ?sensor foaf:name ?sensorName.    ?platform foaf:name ?platformName.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": " show the name, unit, sensor name, platform name, and smart object name of the observable property"
+    },
+    {
+        "Query": "SELECT ?name ?unit ?sensorName ?macAddress ?productType  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.  ?observableProperty qudt:unit ?unit.   ?sensor foaf:name ?sensorName.    ?platform ddo:macAddress ?macAddress.    ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "observable property",
+        "Description": "show the name, unit, sensor name, mac address, and product type of the observable property"
+    },
+    {
+        "Query": "SELECT ?platformName ?macAddress ?deviceCategory ?manufacturer ?productType  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:manufacturer ?manufacturer. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": " show the platform name, mac address, device category, manufacturer, and product type of the smart object"
+    },
+    {
+        "Query": "SELECT ?name ?platformName ?macAddress ?serialNumber ?sensorName  WHERE { ?smartObject a semioe:SmartObject. ?smartObject foaf:name ?name.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the name, platform name, mac address, serial number, and sensor name of the smart object"
+    },
+    {
+        "Query": "SELECT ?platformName ?macAddress ?serialNumber ?observedProperty ?manufacturer  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:manufacturer ?manufacturer.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the platform name, mac address, serial number, observed property, and manufacturer of the smart object"
+    },
+    {
+        "Query": "SELECT ?name ?macAddress ?sensorName ?observedProperty ?manufacturer  WHERE { ?smartObject a semioe:SmartObject. ?smartObject foaf:name ?name.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:manufacturer ?manufacturer.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the name, mac address, sensor name, observed property, and manufacturer of the smart object"
+    },
+    {
+        "Query": "SELECT ?macAddress ?serialNumber ?observedProperty ?unit ?productType  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the mac address, serial number, observed property, unit, and product type of the smart object"
+    },
+    {
+        "Query": "SELECT ?name ?macAddress ?serialNumber ?sensorName ?deviceCategory  WHERE { ?smartObject a semioe:SmartObject. ?smartObject foaf:name ?name.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the name, mac address, serial number, sensor name, and device category of the smart object"
+    },
+    {
+        "Query": "SELECT ?name ?serialNumber ?sensorName ?observedProperty ?deviceCategory  WHERE { ?smartObject a semioe:SmartObject. ?smartObject foaf:name ?name.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the name, serial number, sensor name, observed property, and device category of the smart object"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?sensorName ?deviceCategory ?manufacturer ?productType  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:manufacturer ?manufacturer. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the serial number, sensor name, device category, manufacturer, and product type of the smart object"
+    },
+    {
+        "Query": "SELECT ?name ?serialNumber ?sensorName ?manufacturer ?productType  WHERE { ?smartObject a semioe:SmartObject. ?smartObject foaf:name ?name.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:manufacturer ?manufacturer. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the name, serial number, sensor name, manufacturer, and product type of the smart object"
+    },
+    {
+        "Query": "SELECT ?platformName ?observedProperty ?unit ?manufacturer ?productType  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:manufacturer ?manufacturer. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": " show the platform name, observed property, unit, manufacturer, and product type of the smart object"
+    },
+    {
+        "Query": "SELECT ?platformName ?macAddress ?unit ?manufacturer ?productType  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:manufacturer ?manufacturer. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the platform name, mac address, unit, manufacturer, and product type of the smart object"
+    },
+    {
+        "Query": "SELECT ?name ?macAddress ?observedProperty ?deviceCategory ?productType  WHERE { ?smartObject a semioe:SmartObject. ?smartObject foaf:name ?name.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the name, mac address, observed property, device category, and product type of the smart object"
+    },
+    {
+        "Query": "SELECT ?platformName ?serialNumber ?deviceCategory ?manufacturer ?productType  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:manufacturer ?manufacturer. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the platform name, serial number, device category, manufacturer, and product type of the smart object"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?sensorName ?observedProperty ?unit ?productType  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the serial number, sensor name, observed property, unit, and product type of the smart object"
+    },
+    {
+        "Query": "SELECT ?platformName ?serialNumber ?sensorName ?observedProperty ?unit  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName.?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  }",
+        "Class": 1,
+        "Entity": "smart object",
+        "Description": "show the platform name, serial number, sensor name, observed property, and unit of the smart object"
+    },
+    {
+        "Query": "SELECT ?measurement ?time ?sensorName ?serialNumber ?platformName ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result. ?Result sosa:hasSimpleResult ?measurement.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).   ?sensor foaf:name ?sensorName.     ?platform ioeT:serialNumber ?serialNumber.     ?platform foaf:name ?platformName.     ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the measurement, time, sensor name, serial number, platform name, and smart object name of the result"
+    },
+    {
+        "Query": "SELECT ?time ?quality ?sensorName ?macAddress ?deviceCategory ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?observation ioeT:quality ?quality.    ?sensor foaf:name ?sensorName.     ?platform ddo:macAddress ?macAddress.     ?platform ioeT:deviceCategory ?deviceCategory.     ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the time, quality, sensor name, mac address, device category, and smart object name of the result"
+    },
+    {
+        "Query": "SELECT ?measurement ?sensorName ?macAddress ?deviceCategory ?platformName ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result. ?Result sosa:hasSimpleResult ?measurement.    ?sensor foaf:name ?sensorName.     ?platform ddo:macAddress ?macAddress.     ?platform ioeT:deviceCategory ?deviceCategory.     ?platform foaf:name ?platformName.     ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the measurement, sensor name, mac address, device category, platform name, and smart object name of the result"
+    },
+    {
+        "Query": "SELECT ?measurement ?resultTime ?time ?quality ?sensorName ?serialNumber  WHERE { ?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result. ?Result sosa:hasSimpleResult ?measurement.   ?observation sosa:resultTime ?resultTime.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?observation ioeT:quality ?quality.    ?sensor foaf:name ?sensorName.    ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the measurement, result time, time, quality, sensor name, and serial number of the result"
+    },
+    {
+        "Query": "SELECT ?measurement ?resultTime ?date ?quality ?deviceCategory ?platformName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result. ?Result sosa:hasSimpleResult ?measurement.   ?observation sosa:resultTime ?resultTime.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation ioeT:quality ?quality.     ?platform ioeT:deviceCategory ?deviceCategory.     ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the measurement, result time, date, quality, device category, and platform name of the result"
+    },
+    {
+        "Query": "SELECT ?resultTime ?time ?sensorName ?macAddress ?serialNumber ?deviceCategory  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.  ?observation sosa:resultTime ?resultTime.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).   ?sensor foaf:name ?sensorName.     ?platform ddo:macAddress ?macAddress.     ?platform ioeT:serialNumber ?serialNumber.     ?platform ioeT:deviceCategory ?deviceCategory.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the result time, time, sensor name, mac address, serial number, and device category of the result"
+    },
+    {
+        "Query": "SELECT ?measurement ?resultTime ?quality ?sensorName ?serialNumber ?deviceCategory  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result. ?Result sosa:hasSimpleResult ?measurement.   ?observation sosa:resultTime ?resultTime.   ?observation ioeT:quality ?quality.    ?sensor foaf:name ?sensorName.     ?platform ioeT:serialNumber ?serialNumber.     ?platform ioeT:deviceCategory ?deviceCategory.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the measurement, result time, quality, sensor name, serial number, and device category of the result"
+    },
+    {
+        "Query": "SELECT ?resultTime ?time ?sensorName ?macAddress ?deviceCategory ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.  ?observation sosa:resultTime ?resultTime.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).   ?sensor foaf:name ?sensorName.     ?platform ddo:macAddress ?macAddress.     ?platform ioeT:deviceCategory ?deviceCategory.     ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the result time, time, sensor name, mac address, device category, and smart object name of the result"
+    },
+    {
+        "Query": "SELECT ?measurement ?resultTime ?time ?serialNumber ?deviceCategory ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result. ?Result sosa:hasSimpleResult ?measurement.   ?observation sosa:resultTime ?resultTime.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).    ?platform ioeT:serialNumber ?serialNumber.     ?platform ioeT:deviceCategory ?deviceCategory.     ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the measurement, result time, time, serial number, device category, and smart object name of the result"
+    },
+    {
+        "Query": "SELECT ?measurement ?date ?quality ?sensorName ?deviceCategory ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result. ?Result sosa:hasSimpleResult ?measurement.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation ioeT:quality ?quality.    ?sensor foaf:name ?sensorName.     ?platform ioeT:deviceCategory ?deviceCategory.     ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the measurement, date, quality, sensor name, device category, and smart object name of the result"
+    },
+    {
+        "Query": "SELECT ?resultTime ?date ?sensorName ?macAddress ?platformName ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.  ?observation sosa:resultTime ?resultTime.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   ?sensor foaf:name ?sensorName.     ?platform ddo:macAddress ?macAddress.     ?platform foaf:name ?platformName.     ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the result time, date, sensor name, mac address, platform name, and smart object name of the result"
+    },
+    {
+        "Query": "SELECT ?date ?time ?sensorName ?macAddress ?deviceCategory ?platformName  WHERE { ?observation sosa:resultTime ?dateTime.?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.   BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).   ?sensor foaf:name ?sensorName.     ?platform ddo:macAddress ?macAddress.     ?platform ioeT:deviceCategory ?deviceCategory.     ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the date, time, sensor name, mac address, device category, and platform name of the result"
+    },
+    {
+        "Query": "SELECT ?date ?sensorName ?macAddress ?serialNumber ?deviceCategory ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   ?sensor foaf:name ?sensorName.     ?platform ddo:macAddress ?macAddress.     ?platform ioeT:serialNumber ?serialNumber.     ?platform ioeT:deviceCategory ?deviceCategory.     ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the date, sensor name, mac address, serial number, device category, and smart object name of the result"
+    },
+    {
+        "Query": "SELECT ?resultTime ?date ?time ?quality ?sensorName ?macAddress  WHERE { ?observation sosa:resultTime ?dateTime.?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.  ?observation sosa:resultTime ?resultTime.    BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?observation ioeT:quality ?quality.    ?sensor foaf:name ?sensorName.    ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the result time, date, time, quality, sensor name, and mac address of the result"
+    },
+    {
+        "Query": "SELECT ?measurement ?resultTime ?date ?sensorName ?serialNumber ?platformName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result. ?Result sosa:hasSimpleResult ?measurement.   ?observation sosa:resultTime ?resultTime.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   ?sensor foaf:name ?sensorName.     ?platform ioeT:serialNumber ?serialNumber.     ?platform foaf:name ?platformName.  }",
+        "Class": 1,
+        "Entity": "result",
+        "Description": " show the measurement, result time, date, sensor name, serial number, and platform name of the result"
+    },
+    {
+        "Query": "SELECT ?sensorName ?platformName  WHERE { ?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation.  ?sensor foaf:name ?sensorName.    ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName.   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime=\"2022-02-06T14:13:48\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the sensor name and platform name of the observation. Filter the observation by result time lower than '2022-02-06T14:13:48'"
+    },
+    {
+        "Query": "SELECT ?date ?sensorName  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation sosa:madeBySensor ?sensor. ?sensor foaf:name ?sensorName.   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime<\"2022-02-06T12:13:39\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the date and sensor name of the observation. Filter the observation by result time lower than '2022-02-06T12:13:39'"
+    },
+    {
+        "Query": "SELECT ?date ?deviceCategory  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime=\"2022-02-06T14:13:48\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the date and device category of the observation. Filter the observation by result time equal to '2022-02-06T14:13:48'"
+    },
+    {
+        "Query": "SELECT ?time ?deviceCategory  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime=\"2022-02-06T14:13:48\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the time and device category of the observation. Filter the observation by result time equal to '2022-02-06T14:13:48'"
+    },
+    {
+        "Query": "SELECT ?date ?sensorName  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation sosa:madeBySensor ?sensor. ?sensor foaf:name ?sensorName.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  FILTER(?measuredValue<10000) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the date and sensor name of the observation. Filter the observation by measured value lower than 10000"
+    },
+    {
+        "Query": "SELECT ?sensorName ?platformName  WHERE { ?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation.  ?sensor foaf:name ?sensorName.    ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  FILTER(?measuredValue>145) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the sensor name and platform name of the observation. Filter the observation by measured value greater than 145"
+    },
+    {
+        "Query": "SELECT ?resultTime ?smartObjectName  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.   ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime>\"2022-02-06T11:58:37\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the result time and smart object name of the observation. Filter the observation by result time greater than '2022-02-06T11:58:37'"
+    },
+    {
+        "Query": "SELECT ?macAddress ?smartObjectName  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation.   ?platform ddo:macAddress ?macAddress.     ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime>\"2022-02-06T12:13:39\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the mac address and smart object name of the observation. Filter the observation by result time greater than '2022-02-06T12:13:39'"
+    },
+    {
+        "Query": "SELECT ?resultTime ?smartObjectName  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.   ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime<\"2022-02-06T12:13:39\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the result time and smart object name of the observation. Filter the observation by result time lower than '2022-02-06T12:13:39'"
+    },
+    {
+        "Query": "SELECT ?time ?deviceCategory  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?observation ioeT:quality ?quality.  FILTER(?quality=\"Buona\") }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the time and device category of the observation. Filter the observation by quality equal to 'Buona'"
+    },
+    {
+        "Query": "SELECT ?date ?sensorName  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation sosa:madeBySensor ?sensor. ?sensor foaf:name ?sensorName.   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime>\"2022-02-06T14:13:48\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the date and sensor name of the observation. Filter the observation by result time greater than '2022-02-06T14:13:48'"
+    },
+    {
+        "Query": "SELECT ?date ?unit  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation sosa:observedProperty ?observableProperty. ?observableProperty qudt:unit ?unit.   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime=\"2022-02-06T14:13:48\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the date and unit of the observation. Filter the observation by result time equal to '2022-02-06T14:13:48'"
+    },
+    {
+        "Query": "SELECT ?time ?deviceCategory  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime<\"2022-02-06T11:58:37\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the time and device category of the observation. Filter the observation by result time lower than '2022-02-06T11:58:37'"
+    },
+    {
+        "Query": "SELECT ?time ?smartObjectName  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime<\"2022-02-06T11:58:37\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the time and smart object name of the observation. Filter the observation by result time lower than '2022-02-06T11:58:37'"
+    },
+    {
+        "Query": "SELECT ?sensorName ?platformName  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation.  ?sensor foaf:name ?sensorName.     ?platform foaf:name ?platformName.     ?platform foaf:name ?platformName.  FILTER(?platformName=\"Stand102_103\") }",
+        "Class": 4,
+        "Entity": "observation",
+        "Description": " show the sensor name and platform name of the observation. Filter the observation by platform name equal to 'Stand102_103'"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?time  WHERE { ?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor sosa:observes ?observedProperty.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime>\"2022-02-06T11:58:37\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the observed property and time of the sensor. Filter the sensors by result time greater than '2022-02-06T11:58:37'"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?productType  WHERE { ?sensor a sosa:Sensor. ?sensor sosa:observes ?observedProperty.  ?sensor sosa:isHostedBy ?platform. ?platform ioeT:productType ?productType.   ?sensor foaf:name ?name. FILTER(?name=\"ActivePower3\") }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the observed property and product type of the sensor. Filter the sensors by name equal to 'ActivePower3'"
+    },
+    {
+        "Query": "SELECT ?name ?observedProperty  WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?name.  ?sensor sosa:observes ?observedProperty.  ?sensor foaf:name ?name. FILTER(?name=\"ActivePower1\") }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the name and observed property of the sensor. Filter the sensors by name equal to 'ActivePower1'"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?smartObjectName  WHERE { ?sensor a sosa:Sensor. ?sensor sosa:observes ?observedProperty.  ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime=\"2022-02-06T14:13:48\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the observed property and smart object name of the sensor. Filter the sensors by result time equal to '2022-02-06T14:13:48'"
+    },
+    {
+        "Query": "SELECT ?macAddress ?productType  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor a sosa:Sensor.  ?platform ddo:macAddress ?macAddress.    ?platform ioeT:productType ?productType.   ?sensor foaf:name ?name. FILTER(?name=\"ActivePower1\") }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the mac address and product type of the sensor. Filter the sensors by name equal to 'ActivePower1'"
+    },
+    {
+        "Query": "SELECT ?name ?observedProperty  WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?name.  ?sensor sosa:observes ?observedProperty.  ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime<\"2022-02-06T12:13:39\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the name and observed property of the sensor. Filter the sensors by result time lower than '2022-02-06T12:13:39'"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?manufacturer  WHERE { ?sensor a sosa:Sensor. ?sensor sosa:observes ?observedProperty.  ?sensor sosa:isHostedBy ?platform. ?platform ioeT:manufacturer ?manufacturer.   ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime<\"2022-02-06T11:58:37\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the observed property and manufacturer of the sensor. Filter the sensors by result time lower than '2022-02-06T11:58:37'"
+    },
+    {
+        "Query": "SELECT ?macAddress ?productType  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor a sosa:Sensor.  ?platform ddo:macAddress ?macAddress.    ?platform ioeT:productType ?productType.   ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime>\"2022-02-06T12:13:39\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the mac address and product type of the sensor. Filter the sensors by result time greater than '2022-02-06T12:13:39'"
+    },
+    {
+        "Query": "SELECT ?macAddress ?productType  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor a sosa:Sensor.  ?platform ddo:macAddress ?macAddress.    ?platform ioeT:productType ?productType.   ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime<\"2022-02-06T14:13:48\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the mac address and product type of the sensor. Filter the sensors by result time lower than '2022-02-06T14:13:48'"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?time  WHERE { ?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor sosa:observes ?observedProperty.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).   ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime=\"2022-02-06T12:13:39\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the observed property and time of the sensor. Filter the sensors by result time equal to '2022-02-06T12:13:39'"
+    },
+    {
+        "Query": "SELECT ?resultTime ?macAddress  WHERE { ?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor.  ?observation sosa:resultTime ?resultTime.   ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.    ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime<\"2022-02-06T14:13:48\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the result time and mac address of the sensor. Filter the sensors by result time lower than '2022-02-06T14:13:48'"
+    },
+    {
+        "Query": "SELECT ?resultTime ?deviceCategory  WHERE { ?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor.  ?observation sosa:resultTime ?resultTime.   ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.    ?observation ioeT:quality ?quality.  FILTER(?quality=\"Buona\") }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the result time and device category of the sensor. Filter the sensors by quality equal to 'Buona'"
+    },
+    {
+        "Query": "SELECT ?macAddress ?platformName  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor a sosa:Sensor.  ?platform ddo:macAddress ?macAddress.    ?platform foaf:name ?platformName.   ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime>\"2022-02-06T14:13:48\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the mac address and platform name of the sensor. Filter the sensors by result time greater than '2022-02-06T14:13:48'"
+    },
+    {
+        "Query": "SELECT ?name ?smartObjectName  WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?name.  ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?resultTime.  FILTER(?resultTime<\"2022-02-06T12:13:39\"^^xsd:dateTime) }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the name and smart object name of the sensor. Filter the sensors by result time lower than '2022-02-06T12:13:39'"
+    },
+    {
+        "Query": "SELECT ?resultTime ?date  WHERE { ?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor.  ?observation sosa:resultTime ?resultTime.    ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?sensor foaf:name ?name. FILTER(?name=\"ActivePower2\") }",
+        "Class": 4,
+        "Entity": "sensor",
+        "Description": " show the result time and date of the sensor. Filter the sensors by name equal to 'ActivePower2'"
+    },
+    {
+        "Query": "SELECT ?name ?productType  WHERE { ?platform a sosa:Platform. ?platform foaf:name ?name.   ?platform ioeT:productType ?productType.   ?platform foaf:name ?name.  FILTER(?name=\"Stand102_103\") }",
+        "Class": 4,
+        "Entity": "platform",
+        "Description": " show the name and product type of the platform. Filter the platforms by name equal to 'Stand102_103'"
+    },
+    {
+        "Query": "SELECT ?name ?manufacturer  WHERE { ?platform a sosa:Platform. ?platform foaf:name ?name.   ?platform ioeT:manufacturer ?manufacturer.   ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower2\") }",
+        "Class": 4,
+        "Entity": "platform",
+        "Description": " show the name and manufacturer of the platform. Filter the platforms by sensor name equal to 'ActivePower2'"
+    },
+    {
+        "Query": "SELECT ?unit ?name  WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.   ?platform foaf:name ?name.   ?platform foaf:name ?name.  FILTER(?name=\"Stand102_103\") }",
+        "Class": 4,
+        "Entity": "platform",
+        "Description": " show the unit and name of the platform. Filter the platforms by name equal to 'Stand102_103'"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?manufacturer  WHERE { ?platform a sosa:Platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?platform ioeT:manufacturer ?manufacturer.   ?platform foaf:name ?name.  FILTER(?name=\"Stand102_103\") }",
+        "Class": 4,
+        "Entity": "platform",
+        "Description": " show the device category and manufacturer of the platform. Filter the platforms by name equal to 'Stand102_103'"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?manufacturer  WHERE { ?platform a sosa:Platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?platform ioeT:manufacturer ?manufacturer.   ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower3\") }",
+        "Class": 4,
+        "Entity": "platform",
+        "Description": " show the device category and manufacturer of the platform. Filter the platforms by sensor name equal to 'ActivePower3'"
+    },
+    {
+        "Query": "SELECT ?productType ?smartObjectName  WHERE { ?platform a sosa:Platform. ?platform ioeT:productType ?productType.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower1\") }",
+        "Class": 4,
+        "Entity": "platform",
+        "Description": " show the product type and smart object name of the platform. Filter the platforms by sensor name equal to 'ActivePower1'"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?manufacturer  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.   ?platform ioeT:manufacturer ?manufacturer.   ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower3\") }",
+        "Class": 4,
+        "Entity": "platform",
+        "Description": " show the serial number and manufacturer of the platform. Filter the platforms by sensor name equal to 'ActivePower3'"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?manufacturer  WHERE { ?platform a sosa:Platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?platform ioeT:manufacturer ?manufacturer.   ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower1\") }",
+        "Class": 4,
+        "Entity": "platform",
+        "Description": " show the device category and manufacturer of the platform. Filter the platforms by sensor name equal to 'ActivePower1'"
+    },
+    {
+        "Query": "SELECT ?sensorName ?name  WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.   ?platform foaf:name ?name.   ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower1\") }",
+        "Class": 4,
+        "Entity": "platform",
+        "Description": " show the sensor name and name of the platform. Filter the platforms by sensor name equal to 'ActivePower1'"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?smartObjectName  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower3\") }",
+        "Class": 4,
+        "Entity": "platform",
+        "Description": " show the serial number and smart object name of the platform. Filter the platforms by sensor name equal to 'ActivePower3'"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?smartObjectName  WHERE { ?platform a sosa:Platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower1\") }",
+        "Class": 4,
+        "Entity": "platform",
+        "Description": " show the device category and smart object name of the platform. Filter the platforms by sensor name equal to 'ActivePower1'"
+    },
+    {
+        "Query": "SELECT ?name ?productType  WHERE { ?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.   ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:productType ?productType.   ?observableProperty foaf:name ?name.  FILTER(?name=\"PowerFactor\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the name and product type of the observable property. Filter the observable properties by name equal to 'PowerFactor'"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?manufacturer  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:deviceCategory ?deviceCategory.     ?platform ioeT:manufacturer ?manufacturer.   ?observableProperty foaf:name ?name.  FILTER(?name=\"TotalApparentPower\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the device category and manufacturer of the observable property. Filter the observable properties by name equal to 'TotalApparentPower'"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?manufacturer  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:serialNumber ?serialNumber.     ?platform ioeT:manufacturer ?manufacturer.    ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower2\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the serial number and manufacturer of the observable property. Filter the observable properties by sensor name equal to 'ActivePower2'"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?manufacturer  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:deviceCategory ?deviceCategory.     ?platform ioeT:manufacturer ?manufacturer.    ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower2\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the device category and manufacturer of the observable property. Filter the observable properties by sensor name equal to 'ActivePower2'"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?manufacturer  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:serialNumber ?serialNumber.     ?platform ioeT:manufacturer ?manufacturer.   ?observableProperty foaf:name ?name.  FILTER(?name=\"TotalActivePower\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the serial number and manufacturer of the observable property. Filter the observable properties by name equal to 'TotalActivePower'"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?deviceCategory  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:serialNumber ?serialNumber.     ?platform ioeT:deviceCategory ?deviceCategory.    ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower2\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the serial number and device category of the observable property. Filter the observable properties by sensor name equal to 'ActivePower2'"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?manufacturer  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:serialNumber ?serialNumber.     ?platform ioeT:manufacturer ?manufacturer.   ?observableProperty foaf:name ?name.  FILTER(?name=\"TotalReactiveEnergyConsumed\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the serial number and manufacturer of the observable property. Filter the observable properties by name equal to 'TotalReactiveEnergyConsumed'"
+    },
+    {
+        "Query": "SELECT ?name ?deviceCategory  WHERE { ?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.   ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?observableProperty foaf:name ?name.  FILTER(?name=\"TotalApparentPower\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the name and device category of the observable property. Filter the observable properties by name equal to 'TotalApparentPower'"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?manufacturer  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:serialNumber ?serialNumber.     ?platform ioeT:manufacturer ?manufacturer.   ?observableProperty foaf:name ?name.  FILTER(?name=\"PowerFactor\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the serial number and manufacturer of the observable property. Filter the observable properties by name equal to 'PowerFactor'"
+    },
+    {
+        "Query": "SELECT ?name ?macAddress  WHERE { ?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.   ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.   ?observableProperty foaf:name ?name.  FILTER(?name=\"TotalApparentPower\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the name and mac address of the observable property. Filter the observable properties by name equal to 'TotalApparentPower'"
+    },
+    {
+        "Query": "SELECT ?name ?sensorName  WHERE { ?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.   ?observableProperty sosa:isObservedBy ?sensor. ?sensor foaf:name ?sensorName.   ?observableProperty foaf:name ?name.  FILTER(?name=\"ActivePower\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the name and sensor name of the observable property. Filter the observable properties by name equal to 'ActivePower'"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?deviceCategory  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:serialNumber ?serialNumber.     ?platform ioeT:deviceCategory ?deviceCategory.   ?observableProperty foaf:name ?name.  FILTER(?name=\"TotalActiveEnergyConsumed\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the serial number and device category of the observable property. Filter the observable properties by name equal to 'TotalActiveEnergyConsumed'"
+    },
+    {
+        "Query": "SELECT ?unit ?deviceCategory  WHERE { ?observableProperty a sosa:ObservableProperty. ?observableProperty qudt:unit ?unit.   ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?observableProperty foaf:name ?name.  FILTER(?name=\"TotalApparentPower\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the unit and device category of the observable property. Filter the observable properties by name equal to 'TotalApparentPower'"
+    },
+    {
+        "Query": "SELECT ?name ?macAddress  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.    ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.    ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower1\") }",
+        "Class": 4,
+        "Entity": "observable property",
+        "Description": " show the name and mac address of the observable property. Filter the observable properties by sensor name equal to 'ActivePower1'"
+    },
+    {
+        "Query": "SELECT ?name ?macAddress  WHERE { ?smartObject a semioe:SmartObject. ?smartObject foaf:name ?name. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower2\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the name and mac address of the smart object. Filter the smart objects by sensor name equal to 'ActivePower2'"
+    },
+    {
+        "Query": "SELECT ?macAddress ?unit  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower3\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the mac address and unit of the smart object. Filter the smart objects by sensor name equal to 'ActivePower3'"
+    },
+    {
+        "Query": "SELECT ?macAddress ?productType  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower3\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the mac address and product type of the smart object. Filter the smart objects by sensor name equal to 'ActivePower3'"
+    },
+    {
+        "Query": "SELECT ?platformName ?sensorName  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower1\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the platform name and sensor name of the smart object. Filter the smart objects by sensor name equal to 'ActivePower1'"
+    },
+    {
+        "Query": "SELECT ?unit ?deviceCategory  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  FILTER(?unit=\"kvarh\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the unit and device category of the smart object. Filter the smart objects by unit equal to 'kvarh'"
+    },
+    {
+        "Query": "SELECT ?sensorName ?deviceCategory  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  FILTER(?unit=\"kvarh\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the sensor name and device category of the smart object. Filter the smart objects by unit equal to 'kvarh'"
+    },
+    {
+        "Query": "SELECT ?platformName ?sensorName  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  FILTER(?unit=\"var\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the platform name and sensor name of the smart object. Filter the smart objects by unit equal to 'var'"
+    },
+    {
+        "Query": "SELECT ?platformName ?sensorName  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower2\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the platform name and sensor name of the smart object. Filter the smart objects by sensor name equal to 'ActivePower2'"
+    },
+    {
+        "Query": "SELECT ?platformName ?deviceCategory  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower3\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the platform name and device category of the smart object. Filter the smart objects by sensor name equal to 'ActivePower3'"
+    },
+    {
+        "Query": "SELECT ?unit ?manufacturer  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:manufacturer ?manufacturer.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  FILTER(?unit=\"A\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the unit and manufacturer of the smart object. Filter the smart objects by unit equal to 'A'"
+    },
+    {
+        "Query": "SELECT ?platformName ?sensorName  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  FILTER(?unit=\"A\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the platform name and sensor name of the smart object. Filter the smart objects by unit equal to 'A'"
+    },
+    {
+        "Query": "SELECT ?macAddress ?unit  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  FILTER(?unit=\"var\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the mac address and unit of the smart object. Filter the smart objects by unit equal to 'var'"
+    },
+    {
+        "Query": "SELECT ?unit ?deviceCategory  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  FILTER(?unit=\"A\") }",
+        "Class": 4,
+        "Entity": "smart object",
+        "Description": " show the unit and device category of the smart object. Filter the smart objects by unit equal to 'A'"
+    },
+    {
+        "Query": "SELECT ?quality ?deviceCategory  WHERE { ?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.  ?observation ioeT:quality ?quality.     ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.     ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower1\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the quality and device category of the result. Filter the results by sensor name equal to 'ActivePower1'"
+    },
+    {
+        "Query": "SELECT ?time ?deviceCategory  WHERE { ?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).    ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.     ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower2\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the time and device category of the result. Filter the results by sensor name equal to 'ActivePower2'"
+    },
+    {
+        "Query": "SELECT ?sensorName ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.   ?sensor foaf:name ?sensorName.     ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.     ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower3\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the sensor name and smart object name of the result. Filter the results by sensor name equal to 'ActivePower3'"
+    },
+    {
+        "Query": "SELECT ?date ?macAddress  WHERE { ?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).    ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.     ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower3\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the date and mac address of the result. Filter the results by sensor name equal to 'ActivePower3'"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?platformName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.    ?platform ioeT:deviceCategory ?deviceCategory.      ?platform foaf:name ?platformName.     ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower2\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the device category and platform name of the result. Filter the results by sensor name equal to 'ActivePower2'"
+    },
+    {
+        "Query": "SELECT ?macAddress ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.    ?platform ddo:macAddress ?macAddress.      ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.     ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower3\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the mac address and smart object name of the result. Filter the results by sensor name equal to 'ActivePower3'"
+    },
+    {
+        "Query": "SELECT ?sensorName ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.   ?sensor foaf:name ?sensorName.     ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.     ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower1\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the sensor name and smart object name of the result. Filter the results by sensor name equal to 'ActivePower1'"
+    },
+    {
+        "Query": "SELECT ?time ?deviceCategory  WHERE { ?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).    ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.     ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower3\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the time and device category of the result. Filter the results by sensor name equal to 'ActivePower3'"
+    },
+    {
+        "Query": "SELECT ?macAddress ?platformName  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.    ?platform ddo:macAddress ?macAddress.      ?platform foaf:name ?platformName.     ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower3\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the mac address and platform name of the result. Filter the results by sensor name equal to 'ActivePower3'"
+    },
+    {
+        "Query": "SELECT ?sensorName ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.   ?sensor foaf:name ?sensorName.     ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.     ?sensor foaf:name ?sensorName.  FILTER(?sensorName=\"ActivePower2\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the sensor name and smart object name of the result. Filter the results by sensor name equal to 'ActivePower2'"
+    },
+    {
+        "Query": "SELECT ?date ?macAddress  WHERE { ?result sosa:isResultOf ?observation.?result a sosa:Result.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.    ?observation ioeT:quality ?quality.  FILTER(?quality=\"Buona\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the date and mac address of the result. Filter the results by quality equal to 'Buona'"
+    },
+    {
+        "Query": "SELECT ?time ?sensorName  WHERE { ?result sosa:isResultOf ?observation.?result a sosa:Result.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).   ?observation sosa:madeBySensor ?sensor. ?sensor foaf:name ?sensorName.    ?observation ioeT:quality ?quality.  FILTER(?quality=\"Buona\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the time and sensor name of the result. Filter the results by quality equal to 'Buona'"
+    },
+    {
+        "Query": "SELECT ?sensorName ?smartObjectName  WHERE { ?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.   ?sensor foaf:name ?sensorName.     ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.    ?observation ioeT:quality ?quality.  FILTER(?quality=\"Buona\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the sensor name and smart object name of the result. Filter the results by quality equal to 'Buona'"
+    },
+    {
+        "Query": "SELECT ?date ?deviceCategory  WHERE { ?result sosa:isResultOf ?observation.?result a sosa:Result.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.    ?observation ioeT:quality ?quality.  FILTER(?quality=\"Buona\") }",
+        "Class": 4,
+        "Entity": "result",
+        "Description": " show the date and device category of the result. Filter the results by quality equal to 'Buona'"
+    },
+    {
+        "Query": "SELECT ?date ?serialNumber (MAX(?measuredValue) AS ?MAX_measuredValue)  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  } GROUP BY ?date ?serialNumber ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": "group the observations by date and serial number and show the maximum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?platformName (COUNT(*) AS ?count)  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation.   ?platform ioeT:deviceCategory ?deviceCategory.     ?platform foaf:name ?platformName.   } GROUP BY ?deviceCategory ?platformName ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by device category and platform name and show the number of observations for each combination"
+    },
+    {
+        "Query": "SELECT ?resultTime ?unit (AVG(?measuredValue) AS ?AVG_measuredValue)  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.   ?observation sosa:observedProperty ?observableProperty. ?observableProperty qudt:unit ?unit.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  } GROUP BY ?resultTime ?unit ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by result time and unit and show the average measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?quality ?sensorName (SUM(?measuredValue) AS ?SUM_measuredValue)  WHERE { ?observation a sosa:Observation. ?observation ioeT:quality ?quality.   ?observation sosa:madeBySensor ?sensor. ?sensor foaf:name ?sensorName.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  } GROUP BY ?quality ?sensorName ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by quality and sensor name and show the sum of measured values for each combination"
+    },
+    {
+        "Query": "SELECT ?sensorName ?platformName (AVG(?measuredValue) AS ?AVG_measuredValue)  WHERE { ?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation.  ?sensor foaf:name ?sensorName.    ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  } GROUP BY ?sensorName ?platformName ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by sensor name and platform name and show the average measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?platformName (SUM(?measuredValue) AS ?SUM_measuredValue)  WHERE { ?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation.   ?platform ioeT:deviceCategory ?deviceCategory.     ?platform foaf:name ?platformName.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  } GROUP BY ?deviceCategory ?platformName ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by device category and platform name and show the sum of measured values for each combination"
+    },
+    {
+        "Query": "SELECT ?unit ?macAddress (MIN(?measuredValue) AS ?MIN_measuredValue)  WHERE { ?observation a sosa:Observation. ?observation sosa:observedProperty ?observableProperty. ?observableProperty qudt:unit ?unit.   ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  } GROUP BY ?unit ?macAddress ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by unit and mac address and show the minimum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?sensorName ?platformName (SUM(?measuredValue) AS ?SUM_measuredValue)  WHERE { ?observation sosa:madeBySensor ?sensor.?observation a sosa:Observation.  ?sensor foaf:name ?sensorName.    ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  } GROUP BY ?sensorName ?platformName ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by sensor name and platform name and show the sum of measured values for each combination"
+    },
+    {
+        "Query": "SELECT ?resultTime ?name (MAX(?measuredValue) AS ?MAX_measuredValue)  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.   ?observation sosa:observedProperty ?observableProperty. ?observableProperty foaf:name ?name.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  } GROUP BY ?resultTime ?name ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by result time and name and show the maximum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?resultTime ?deviceCategory (COUNT(*) AS ?count)  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.   ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   } GROUP BY ?resultTime ?deviceCategory ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by result time and device category and show the number of observations for each combination"
+    },
+    {
+        "Query": "SELECT ?unit ?sensorName (COUNT(*) AS ?count)  WHERE { ?observation a sosa:Observation. ?observation sosa:observedProperty ?observableProperty. ?observableProperty qudt:unit ?unit.   ?observation sosa:madeBySensor ?sensor. ?sensor foaf:name ?sensorName.   } GROUP BY ?unit ?sensorName ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by unit and sensor name and show the number of observations for each combination"
+    },
+    {
+        "Query": "SELECT ?resultTime ?deviceCategory (AVG(?measuredValue) AS ?AVG_measuredValue)  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.   ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  } GROUP BY ?resultTime ?deviceCategory ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by result time and device category and show the average measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?resultTime ?deviceCategory (MAX(?measuredValue) AS ?MAX_measuredValue)  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.   ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  } GROUP BY ?resultTime ?deviceCategory ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by result time and device category and show the maximum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?date ?unit (MAX(?measuredValue) AS ?MAX_measuredValue)  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?observation sosa:observedProperty ?observableProperty. ?observableProperty qudt:unit ?unit.   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue.  } GROUP BY ?date ?unit ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by date and unit and show the maximum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?resultTime ?date (COUNT(*) AS ?count)  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  } GROUP BY ?resultTime ?date ",
+        "Class": 3,
+        "Entity": "observation",
+        "Description": " group the observations by result time and date and show the number of observations for each combination"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?manufacturer (AVG(?measuredValue) AS ?AVG_measuredValue)  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor a sosa:Sensor.  ?platform ioeT:serialNumber ?serialNumber.    ?platform ioeT:manufacturer ?manufacturer.   ?sensor sosa:madeObservation ?observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. } GROUP BY ?serialNumber ?manufacturer ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by serial number and manufacturer and show the average measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?manufacturer (COUNT(*) AS ?count)  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor a sosa:Sensor.  ?platform ioeT:serialNumber ?serialNumber.    ?platform ioeT:manufacturer ?manufacturer.   } GROUP BY ?serialNumber ?manufacturer ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by serial number and manufacturer and show the number of sensors for each combination"
+    },
+    {
+        "Query": "SELECT ?date ?manufacturer (SUM(?measuredValue) AS ?SUM_measuredValue)  WHERE { ?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?sensor sosa:isHostedBy ?platform. ?platform ioeT:manufacturer ?manufacturer.    ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. } GROUP BY ?date ?manufacturer ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by date and manufacturer and show the sum of measured values for each combination"
+    },
+    {
+        "Query": "SELECT ?platformName ?smartObjectName (SUM(?measuredValue) AS ?SUM_measuredValue)  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor a sosa:Sensor.  ?platform foaf:name ?platformName.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   ?sensor sosa:madeObservation ?observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. } GROUP BY ?platformName ?smartObjectName ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by platform name and smart object name and show the sum of measured values for each combination"
+    },
+    {
+        "Query": "SELECT ?date ?manufacturer (COUNT(*) AS ?count)  WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?sensor sosa:isHostedBy ?platform. ?platform ioeT:manufacturer ?manufacturer.   } GROUP BY ?date ?manufacturer ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by date and manufacturer and show the number of sensors for each combination"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?serialNumber (MIN(?measuredValue) AS ?MIN_measuredValue)  WHERE { ?sensor a sosa:Sensor. ?sensor sosa:observes ?observedProperty.  ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber.   ?sensor sosa:madeObservation ?observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. } GROUP BY ?observedProperty ?serialNumber ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by observed property and serial number and show the minimum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?quality ?serialNumber (AVG(?measuredValue) AS ?AVG_measuredValue)  WHERE { ?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor.  ?observation ioeT:quality ?quality.   ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber.    ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. } GROUP BY ?quality ?serialNumber ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by quality and serial number and show the average measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?time (MIN(?measuredValue) AS ?MIN_measuredValue)  WHERE { ?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor. ?sensor sosa:observes ?observedProperty.   ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).   ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. } GROUP BY ?observedProperty ?time ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by observed property and time and show the minimum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?time (COUNT(*) AS ?count)  WHERE { ?sensor a sosa:Sensor. ?sensor sosa:observes ?observedProperty.  ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  } GROUP BY ?observedProperty ?time ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by observed property and time and show the number of observations for each combination"
+    },
+    {
+        "Query": "SELECT ?resultTime ?productType (COUNT(*) AS ?count)  WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?resultTime.   ?sensor sosa:isHostedBy ?platform. ?platform ioeT:productType ?productType.   } GROUP BY ?resultTime ?productType ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by result time and product type and show the number of observations for each combination"
+    },
+    {
+        "Query": "SELECT ?quality ?serialNumber (MAX(?measuredValue) AS ?MAX_measuredValue)  WHERE { ?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor.  ?observation ioeT:quality ?quality.   ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber.    ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. } GROUP BY ?quality ?serialNumber ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by quality and serial number and show the maximum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?platformName ?smartObjectName (MAX(?measuredValue) AS ?MAX_measuredValue)  WHERE { ?sensor sosa:isHostedBy ?platform.?sensor a sosa:Sensor.  ?platform foaf:name ?platformName.    ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   ?sensor sosa:madeObservation ?observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. } GROUP BY ?platformName ?smartObjectName ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by platform name and smart object name and show the maximum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?resultTime ?macAddress (MAX(?measuredValue) AS ?MAX_measuredValue)  WHERE { ?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor.  ?observation sosa:resultTime ?resultTime.   ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.    ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. } GROUP BY ?resultTime ?macAddress ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by result time and mac address and show the maximum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?resultTime ?productType (MAX(?measuredValue) AS ?MAX_measuredValue)  WHERE { ?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor.  ?observation sosa:resultTime ?resultTime.   ?sensor sosa:isHostedBy ?platform. ?platform ioeT:productType ?productType.    ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. } GROUP BY ?resultTime ?productType ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by result time and product type and show the maximum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?resultTime ?productType (SUM(?measuredValue) AS ?SUM_measuredValue)  WHERE { ?sensor sosa:madeObservation ?observation.?sensor a sosa:Sensor.  ?observation sosa:resultTime ?resultTime.   ?sensor sosa:isHostedBy ?platform. ?platform ioeT:productType ?productType.    ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. } GROUP BY ?resultTime ?productType ",
+        "Class": 3,
+        "Entity": "sensor",
+        "Description": " group the sensors by result time and product type and show the sum of measured values for each combination"
+    },
+    {
+        "Query": "SELECT ?unit ?productType (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.   ?platform ioeT:productType ?productType.   } GROUP BY ?unit ?productType ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by unit and product type and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?deviceCategory (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.   ?platform ioeT:deviceCategory ?deviceCategory.   } GROUP BY ?observedProperty ?deviceCategory ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by observed property and device category and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?sensorName (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.   ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.   } GROUP BY ?serialNumber ?sensorName ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by serial number and sensor name and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?deviceCategory (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.   ?platform ioeT:deviceCategory ?deviceCategory.   } GROUP BY ?serialNumber ?deviceCategory ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by serial number and device category and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?name (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.   ?platform foaf:name ?name.   } GROUP BY ?observedProperty ?name ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by observed property and name and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?name ?manufacturer (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform foaf:name ?name.   ?platform ioeT:manufacturer ?manufacturer.   } GROUP BY ?name ?manufacturer ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by name and manufacturer and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?name ?productType (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform foaf:name ?name.   ?platform ioeT:productType ?productType.   } GROUP BY ?name ?productType ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by name and product type and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?smartObjectName (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   } GROUP BY ?observedProperty ?smartObjectName ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by observed property and smart object name and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?smartObjectName (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   } GROUP BY ?deviceCategory ?smartObjectName ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by device category and smart object name and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?unit ?manufacturer (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.   ?platform ioeT:manufacturer ?manufacturer.   } GROUP BY ?unit ?manufacturer ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by unit and manufacturer and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?manufacturer ?smartObjectName (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform ioeT:manufacturer ?manufacturer.   ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   } GROUP BY ?manufacturer ?smartObjectName ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by manufacturer and smart object name and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?macAddress ?sensorName (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform ddo:macAddress ?macAddress.   ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.   } GROUP BY ?macAddress ?sensorName ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by mac address and sensor name and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?manufacturer (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.   ?platform ioeT:manufacturer ?manufacturer.   } GROUP BY ?observedProperty ?manufacturer ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by observed property and manufacturer and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?macAddress ?name (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform ddo:macAddress ?macAddress.   ?platform foaf:name ?name.   } GROUP BY ?macAddress ?name ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by mac address and name and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?observedProperty (COUNT(*) AS ?count)  WHERE { ?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber.   ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.   } GROUP BY ?serialNumber ?observedProperty ",
+        "Class": 3,
+        "Entity": "platform",
+        "Description": " group the platforms by serial number and observed property and show the number of platforms for each combination"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?manufacturer (COUNT(*) AS ?count)  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:deviceCategory ?deviceCategory.     ?platform ioeT:manufacturer ?manufacturer.   } GROUP BY ?deviceCategory ?manufacturer ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by device category and manufacturer and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?unit ?serialNumber (COUNT(*) AS ?count)  WHERE { ?observableProperty a sosa:ObservableProperty. ?observableProperty qudt:unit ?unit.   ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber.   } GROUP BY ?unit ?serialNumber ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by unit and serial number and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?macAddress ?deviceCategory (COUNT(*) AS ?count)  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ddo:macAddress ?macAddress.     ?platform ioeT:deviceCategory ?deviceCategory.   } GROUP BY ?macAddress ?deviceCategory ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by mac address and device category and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?sensorName ?macAddress (COUNT(*) AS ?count)  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?observableProperty a sosa:ObservableProperty.  ?sensor foaf:name ?sensorName.    ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.   } GROUP BY ?sensorName ?macAddress ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by sensor name and mac address and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?sensorName ?manufacturer (COUNT(*) AS ?count)  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?observableProperty a sosa:ObservableProperty.  ?sensor foaf:name ?sensorName.    ?sensor sosa:isHostedBy ?platform. ?platform ioeT:manufacturer ?manufacturer.   } GROUP BY ?sensorName ?manufacturer ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by sensor name and manufacturer and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?name ?sensorName (COUNT(*) AS ?count)  WHERE { ?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.   ?observableProperty sosa:isObservedBy ?sensor. ?sensor foaf:name ?sensorName.   } GROUP BY ?name ?sensorName ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by name and sensor name and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?productType (COUNT(*) AS ?count)  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:serialNumber ?serialNumber.     ?platform ioeT:productType ?productType.   } GROUP BY ?serialNumber ?productType ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by serial number and product type and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?unit ?manufacturer (COUNT(*) AS ?count)  WHERE { ?observableProperty a sosa:ObservableProperty. ?observableProperty qudt:unit ?unit.   ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:manufacturer ?manufacturer.   } GROUP BY ?unit ?manufacturer ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by unit and manufacturer and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?productType (COUNT(*) AS ?count)  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:deviceCategory ?deviceCategory.     ?platform ioeT:productType ?productType.   } GROUP BY ?deviceCategory ?productType ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by device category and product type and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?sensorName ?smartObjectName (COUNT(*) AS ?count)  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?observableProperty a sosa:ObservableProperty.  ?sensor foaf:name ?sensorName.    ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   } GROUP BY ?sensorName ?smartObjectName ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by sensor name and smart object name and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?manufacturer ?productType (COUNT(*) AS ?count)  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:manufacturer ?manufacturer.     ?platform ioeT:productType ?productType.   } GROUP BY ?manufacturer ?productType ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by manufacturer and product type and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?platformName (COUNT(*) AS ?count)  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?sensor sosa:isHostedBy ?platform.?observableProperty a sosa:ObservableProperty.   ?platform ioeT:deviceCategory ?deviceCategory.     ?platform foaf:name ?platformName.   } GROUP BY ?deviceCategory ?platformName ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by device category and platform name and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?unit ?smartObjectName (COUNT(*) AS ?count)  WHERE { ?observableProperty a sosa:ObservableProperty. ?observableProperty qudt:unit ?unit.   ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   } GROUP BY ?unit ?smartObjectName ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by unit and smart object name and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?name ?macAddress (COUNT(*) AS ?count)  WHERE { ?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name.   ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.   } GROUP BY ?name ?macAddress ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by name and mac address and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?sensorName ?serialNumber (COUNT(*) AS ?count)  WHERE { ?observableProperty sosa:isObservedBy ?sensor.?observableProperty a sosa:ObservableProperty.  ?sensor foaf:name ?sensorName.    ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber.   } GROUP BY ?sensorName ?serialNumber ",
+        "Class": 3,
+        "Entity": "observable property",
+        "Description": " group the observable properties by sensor name and serial number and show the number of observable properties for each combination"
+    },
+    {
+        "Query": "SELECT ?deviceCategory ?productType (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.   } GROUP BY ?deviceCategory ?productType ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by device category and product type and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?sensorName ?productType (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.   } GROUP BY ?sensorName ?productType ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by sensor name and product type and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?platformName ?unit (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.   } GROUP BY ?platformName ?unit ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by platform name and unit and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?macAddress ?deviceCategory (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   } GROUP BY ?macAddress ?deviceCategory ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by mac address and device category and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?platformName ?serialNumber (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber.   } GROUP BY ?platformName ?serialNumber ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by platform name and serial number and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?platformName ?observedProperty (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.   } GROUP BY ?platformName ?observedProperty ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by platform name and observed property and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?unit ?productType (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType.   } GROUP BY ?unit ?productType ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by unit and product type and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?name ?unit (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject foaf:name ?name. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.   } GROUP BY ?name ?unit ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by name and unit and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?unit (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.   } GROUP BY ?observedProperty ?unit ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by observed property and unit and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?macAddress ?unit (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit.   } GROUP BY ?macAddress ?unit ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by mac address and unit and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?name ?deviceCategory (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject foaf:name ?name. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   } GROUP BY ?name ?deviceCategory ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by name and device category and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?observedProperty ?deviceCategory (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   } GROUP BY ?observedProperty ?deviceCategory ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by observed property and device category and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?manufacturer (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:manufacturer ?manufacturer.   } GROUP BY ?serialNumber ?manufacturer ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by serial number and manufacturer and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?name ?platformName (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject foaf:name ?name. ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName.  } GROUP BY ?name ?platformName ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by name and platform name and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?observedProperty (COUNT(*) AS ?count)  WHERE { ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber.  ?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty.   } GROUP BY ?serialNumber ?observedProperty ",
+        "Class": 3,
+        "Entity": "smart object",
+        "Description": " group the smart objects by serial number and observed property and show the number of smart objects for each combination"
+    },
+    {
+        "Query": "SELECT ?resultTime ?macAddress (MIN(?measurement) AS ?MIN_measurement)  WHERE { ?result sosa:isResultOf ?observation.?result a sosa:Result.  ?observation sosa:resultTime ?resultTime.    ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.   ?Result sosa:hasSimpleResult ?measurement.  } GROUP BY ?resultTime ?macAddress ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by result time and mac address and show the minimum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?quality ?macAddress (COUNT(*) AS ?count)  WHERE { ?result sosa:isResultOf ?observation.?result a sosa:Result.  ?observation ioeT:quality ?quality.    ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.   } GROUP BY ?quality ?macAddress ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by quality and mac address and show the number of results for each combination"
+    },
+    {
+        "Query": "SELECT ?sensorName ?deviceCategory (MIN(?measurement) AS ?MIN_measurement)  WHERE { ?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.   ?sensor foaf:name ?sensorName.     ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?Result sosa:hasSimpleResult ?measurement.  } GROUP BY ?sensorName ?deviceCategory ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by sensor name and device category and show the minimum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?quality ?serialNumber (COUNT(*) AS ?count)  WHERE { ?result sosa:isResultOf ?observation.?result a sosa:Result.  ?observation ioeT:quality ?quality.    ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber.   } GROUP BY ?quality ?serialNumber ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by quality and serial number and show the number of results for each combination"
+    },
+    {
+        "Query": "SELECT ?sensorName ?deviceCategory (MAX(?measurement) AS ?MAX_measurement)  WHERE { ?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.   ?sensor foaf:name ?sensorName.     ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?Result sosa:hasSimpleResult ?measurement.  } GROUP BY ?sensorName ?deviceCategory ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by sensor name and device category and show the maximum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?serialNumber ?deviceCategory (MIN(?measurement) AS ?MIN_measurement)  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.    ?platform ioeT:serialNumber ?serialNumber.      ?platform ioeT:deviceCategory ?deviceCategory.   ?Result sosa:hasSimpleResult ?measurement.  } GROUP BY ?serialNumber ?deviceCategory ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by serial number and device category and show the minimum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?quality ?serialNumber (AVG(?measurement) AS ?AVG_measurement)  WHERE { ?result sosa:isResultOf ?observation.?result a sosa:Result.  ?observation ioeT:quality ?quality.    ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber.   ?Result sosa:hasSimpleResult ?measurement.  } GROUP BY ?quality ?serialNumber ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by quality and serial number and show the average measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?quality ?smartObjectName (COUNT(*) AS ?count)  WHERE { ?result sosa:isResultOf ?observation.?result a sosa:Result.  ?observation ioeT:quality ?quality.    ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   } GROUP BY ?quality ?smartObjectName ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by quality and smart object name and show the number of results for each combination"
+    },
+    {
+        "Query": "SELECT ?platformName ?smartObjectName (MIN(?measurement) AS ?MIN_measurement)  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.    ?platform foaf:name ?platformName.      ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.   ?Result sosa:hasSimpleResult ?measurement.  } GROUP BY ?platformName ?smartObjectName ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by platform name and smart object name and show the minimum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?date ?sensorName (MIN(?measurement) AS ?MIN_measurement)  WHERE { ?result sosa:isResultOf ?observation.?result a sosa:Result.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   ?observation sosa:madeBySensor ?sensor. ?sensor foaf:name ?sensorName.   ?Result sosa:hasSimpleResult ?measurement.  } GROUP BY ?date ?sensorName ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by date and sensor name and show the minimum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?sensorName ?deviceCategory (SUM(?measurement) AS ?SUM_measurement)  WHERE { ?result sosa:isResultOf ?observation.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.   ?sensor foaf:name ?sensorName.     ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory.   ?Result sosa:hasSimpleResult ?measurement.  } GROUP BY ?sensorName ?deviceCategory ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by sensor name and device category and show the sum of measured values for each combination"
+    },
+    {
+        "Query": "SELECT ?macAddress ?serialNumber (COUNT(*) AS ?count)  WHERE { ?result sosa:isResultOf ?observation.?sensor sosa:isHostedBy ?platform.?observation sosa:madeBySensor ?sensor.?result a sosa:Result.    ?platform ddo:macAddress ?macAddress.      ?platform ioeT:serialNumber ?serialNumber.   } GROUP BY ?macAddress ?serialNumber ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by mac address and serial number and show the number of results for each combination"
+    },
+    {
+        "Query": "SELECT ?resultTime ?date (MAX(?measurement) AS ?MAX_measurement)  WHERE { ?result sosa:isResultOf ?observation.?result a sosa:Result.  ?observation sosa:resultTime ?resultTime.    ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).  ?Result sosa:hasSimpleResult ?measurement.  } GROUP BY ?resultTime ?date ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by result time and date and show the maximum measured value for each combination"
+    },
+    {
+        "Query": "SELECT ?date ?macAddress (COUNT(*) AS ?count)  WHERE { ?result sosa:isResultOf ?observation.?result a sosa:Result.  ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).   ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress.   } GROUP BY ?date ?macAddress ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by date and mac address and show the number of results for each combination"
+    },
+    {
+        "Query": "SELECT ?date ?time (SUM(?measurement) AS ?SUM_measurement)  WHERE { ?observation sosa:resultTime ?dateTime.?result sosa:isResultOf ?observation.?result a sosa:Result.   BIND(CONCAT(STR(year(?dateTime)), \"\/\", STR(month(?dateTime)), \"\/\", STR(day(?dateTime))) AS ?date).    BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time).  ?Result sosa:hasSimpleResult ?measurement.  } GROUP BY ?date ?time ",
+        "Class": 3,
+        "Entity": "result",
+        "Description": " group the results by date and time and show the sum of measured values for each combination"
+    }
+]

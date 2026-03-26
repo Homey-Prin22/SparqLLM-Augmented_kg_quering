@@ -1,0 +1,35 @@
+{
+    "db_url": "localhost",
+    "db_port": 19530,
+    "collection_name": "templates_v2",
+    "collection_description": "templates_v2: there are 15 random templates for each KG entity and for each query type (SELECT,SELECT EXACT,GROUPBY, FILTER) 384-dim MiniLM-L6-v2 embeddings, Differently from the V1, it embeds the description of the queries",
+    "dimension": [
+        768,
+        768,
+        1024,
+        1024,
+        1024,
+        1024,
+        1024,
+        768,
+        384,
+        384
+    ],
+    "metric_type": [
+        "IP",
+        "L2",
+        "COSINE"
+    ],
+    "embedding_model": [
+        "Omartificial-Intelligence-Space/Arabic-labse-Matryoshka",
+        "infgrad/stella-base-en-v2",
+        "mixedbread-ai/mxbai-embed-large-v1",
+        "w601sxs/b1ade-embed",
+        "jinaai/jina-embeddings-v3",
+        "sentence-transformers/all-roberta-large-v1",
+        "Lajavaness/bilingual-embedding-large"
+    ],
+    "template_path": "../data/sparql_templates/templates.json",
+    "dataset_path": "../data/sparql_query/full_dataset_artificial.json",
+    "results_path": "../data/results/template-evaluation/"
+}

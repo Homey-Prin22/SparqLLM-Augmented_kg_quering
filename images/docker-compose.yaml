@@ -1,0 +1,39 @@
+version: "3"
+
+services:    
+  graphdb:
+    container_name: graphdb
+    build:
+      context: ./graphdb-docker
+      dockerfile: Dockerfile
+      args:
+        version: 10.7.6
+    restart: unless-stopped
+    environment: 
+      GDB_JAVA_OPTS: >-
+        -Xmx4g -Xms4g
+        -Dgraphdb.home=/opt/graphdb/home
+        -Dgraphdb.workbench.importDirectory=/opt/graphdb/home/graphdb-import
+        -Dgraphdb.workbench.cors.enable=true
+    ports: 
+      - 7200:7200
+      - 7300:7300
+    volumes:
+      - ./graphdb-docker/graphdb-data:/opt/graphdb/home
+    networks:
+      - graphdb_network
+  etl_pipeline:
+    container_name: etl_pipeline
+    build:
+      context: ./etl-pipeline
+      dockerfile: Dockerfile
+      args:
+        version: latest
+    restart: "no"
+    volumes:
+      - ./etl-pipeline/code-files:/root/etl-pipeline
+    networks:
+      - graphdb_network
+networks:
+  graphdb_network:
+    driver: bridge

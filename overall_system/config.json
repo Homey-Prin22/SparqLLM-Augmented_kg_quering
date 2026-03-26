@@ -1,0 +1,18 @@
+{
+    "db_url": "localhost",
+    "db_port": 19530,
+    "collection_name": "templates_v2",
+    "dimension": 1024,
+    "metric_type": "IP",
+    "search_params": {
+        "metric_type": "IP",
+        "params": {}
+    },
+    "api_key": "API-KEY",
+    "llm_model": "meta-llama/Llama-3.1-70B-Instruct",
+    "embedding_model": "jinaai/jina-embeddings-v3",
+    "dataset_path": "../data/results/overall/llm_result_llama_3.1_70b_correct.csv",
+    "ontology_path": "./ontology.ttl",
+    "results_path": "../data/results/template-evaluation/",
+    "sparql_endpoint": "http://localhost:7200/repositories/thesis"
+}

@@ -1,0 +1,20 @@
+{
+    "clean_data": {
+        "input": "./input-files/csv/export_ecube15_sn_1.csv",
+        "output": "./input-files/csv/data_cleaned.csv"
+    },
+    "split_dataset": {
+        "dataset_path": "./input-files/csv/data_cleaned.csv",
+        "n_chunks": 3,
+        "output_dir": "./input-files/chunk/"
+    },
+    "mapping": {
+        "rml_path": "./input-files/mapper/",
+        "output_path": "./input-files/rdf/",
+        "mapper_path": "rmlmapper.jar"
+    },
+    "upload_to_graphDB": {
+        "graphDB_url": "http://graphdb:7200/",
+        "graphDB_repo": "thesis"
+    }
+}

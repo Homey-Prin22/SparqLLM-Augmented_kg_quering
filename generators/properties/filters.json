@@ -1,0 +1,437 @@
+{
+    "observation": {
+        "props": {
+            "date and time": [
+                "?resultTime",
+                "?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. "
+            ],
+            "date": [
+                "?date",
+                "?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"/\", STR(month(?dateTime)), \"/\", STR(day(?dateTime))) AS ?date)."
+            ],
+            "time": [
+                "?time",
+                "?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time)."
+            ],
+            "quality": [
+                "?quality",
+                "?observation a sosa:Observation. ?observation ioeT:quality ?quality. "
+            ],
+            "name of the observable property": [
+                "?name",
+                "?observation a sosa:Observation. ?observation sosa:observedProperty ?observableProperty. ?observableProperty foaf:name ?name. "
+            ],
+            "unit of the observable property": [
+                "?unit",
+                "?observation a sosa:Observation. ?observation sosa:observedProperty ?observableProperty. ?observableProperty qudt:unit ?unit. "
+            ],
+            "sensor name": [
+                "?sensorName",
+                "?observation a sosa:Observation. ?observation sosa:madeBySensor ?sensor. ?sensor foaf:name ?sensorName. "
+            ],
+            "platform name": [
+                "?platformName",
+                "?observation a sosa:Observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName. "
+            ],
+            "smart object name": [
+                "?smartObjectName",
+                "?observation a sosa:Observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. "
+            ],
+            "measured value": [
+                "?measuredValue",
+                "?observation a sosa:Observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. "
+            ]
+        },
+        "filter": {
+            "equal to": {
+                "quality": [
+                    "Buona"
+                ],
+                "date and time": [
+                    "\"2022-02-06T11:58:37\"^^xsd:dateTime",
+                    "\"2022-02-06T12:13:39\"^^xsd:dateTime",
+                    "\"2022-02-06T14:13:48\"^^xsd:dateTime"
+                ],
+                "platform name": [
+                    "Stand102_103"
+                ]
+            },
+            "less than": {
+                "measured value": [
+                    10000,
+                    14555
+                ],
+                "date and time": [
+                    "\"2022-02-06T11:58:37\"^^xsd:dateTime",
+                    "\"2022-02-06T12:13:39\"^^xsd:dateTime",
+                    "\"2022-02-06T14:13:48\"^^xsd:dateTime"
+                ]
+            },
+            "greater than": {
+                "measured value": [
+                    100,
+                    145
+                ],
+                "date and time": [
+                    "\"2022-02-06T11:58:37\"^^xsd:dateTime",
+                    "\"2022-02-06T12:13:39\"^^xsd:dateTime",
+                    "\"2022-02-06T14:13:48\"^^xsd:dateTime"
+                ]
+            }
+        },
+        "in": {
+            "date and time": [
+                [
+                    "\"2022-02-06T11:58:37\"^^xsd:dateTime",
+                    "\"2022-02-06T12:13:39\"^^xsd:dateTime",
+                    "\"2022-02-06T12:28:40\"^^xsd:dateTime",
+                    "\"2022-02-06T12:43:41\"^^xsd:dateTime",
+                    "\"2022-02-06T12:58:42\"^^xsd:dateTime",
+                    "\"2022-02-06T13:13:43\"^^xsd:dateTime",
+                    "\"2022-02-06T13:28:45\"^^xsd:dateTime",
+                    "\"2022-02-06T13:43:46\"^^xsd:dateTime",
+                    "\"2022-02-06T13:58:47\"^^xsd:dateTime",
+                    "\"2022-02-06T14:13:48\"^^xsd:dateTime"
+                ]
+            ],
+            "measured value": [
+                10000,
+                14555,
+                100,
+                145
+            ]
+        }
+    },
+    "sensor": {
+        "props": {
+            "name": [
+                "?name",
+                "?sensor a sosa:Sensor. ?sensor foaf:name ?name."
+            ],
+            "observed property": [
+                "?observedProperty",
+                "?sensor a sosa:Sensor. ?sensor sosa:observes ?observedProperty."
+            ],
+            "observations date and time": [
+                "?resultTime",
+                "?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?resultTime. "
+            ],
+            "platform name": [
+                "?platformName",
+                "?sensor a sosa:Sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName. "
+            ],
+            "platform manufacturer": [
+                "?manufacturer",
+                "?sensor a sosa:Sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:manufacturer ?manufacturer. "
+            ],
+            "smart object name": [
+                "?smartObjectName",
+                "?sensor a sosa:Sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. "
+            ]
+        },
+        "filter": {
+            "equal to": {
+                "name": [
+                    "ActivePower3",
+                    "ActivePower2",
+                    "ActivePower1"
+                ],
+                "observations date and time": [
+                    "\"2022-02-06T11:58:37\"^^xsd:dateTime",
+                    "\"2022-02-06T12:13:39\"^^xsd:dateTime",
+                    "\"2022-02-06T14:13:48\"^^xsd:dateTime"
+                ],
+                "platform name": [
+                    "Stand102_103"
+                ]
+            },
+            "less than": {
+                "observations date and time": [
+                    "\"2022-02-06T11:58:37\"^^xsd:dateTime",
+                    "\"2022-02-06T12:13:39\"^^xsd:dateTime",
+                    "\"2022-02-06T14:13:48\"^^xsd:dateTime"
+                ]
+            },
+            "greater than": {
+                "observations date and time": [
+                    "\"2022-02-06T11:58:37\"^^xsd:dateTime",
+                    "\"2022-02-06T12:13:39\"^^xsd:dateTime",
+                    "\"2022-02-06T14:13:48\"^^xsd:dateTime"
+                ]
+            }
+        },
+        "in": {
+            "name": [
+                [
+                    "Current1",
+                    "Current2",
+                    "Current3",
+                    "CurrentN"
+                ]
+            ]
+        }
+    },
+    "platform": {
+        "props": {
+            "mac address": [
+                "?macAddress",
+                "?platform a sosa:Platform. ?platform ddo:macAddress ?macAddress. "
+            ],
+            "serial number": [
+                "?serialNumber",
+                "?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber. "
+            ],
+            "sensor name": [
+                "?sensorName",
+                "?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName. "
+            ],
+            "observed property": [
+                "?observedProperty",
+                "?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty. "
+            ],
+            "unit": [
+                "?unit",
+                "?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit. "
+            ],
+            "device category": [
+                "?deviceCategory",
+                "?platform a sosa:Platform. ?platform ioeT:deviceCategory ?deviceCategory. "
+            ],
+            "name": [
+                "?name",
+                "?platform a sosa:Platform. ?platform foaf:name ?name. "
+            ],
+            "manufacturer": [
+                "?manufacturer",
+                "?platform a sosa:Platform. ?platform ioeT:manufacturer ?manufacturer. "
+            ],
+            "product type": [
+                "?productType",
+                "?platform a sosa:Platform. ?platform ioeT:productType ?productType. "
+            ],
+            "smart object name": [
+                "?smartObjectName",
+                "?platform a sosa:Platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. "
+            ]
+        },
+        "filter": {
+            "equal to": {
+                "sensor name": [
+                    "ActivePower3",
+                    "ActivePower2",
+                    "ActivePower1"
+                ],
+                "name": [
+                    "Stand102_103"
+                ]
+            },
+            "less than": {},
+            "greater than": {},
+            "in": {
+                "sensor name": [
+                    [
+                        "Current1",
+                        "Current2",
+                        "Current3",
+                        "CurrentN"
+                    ]
+                ]
+            }
+        }
+    },
+    "observable property": {
+        "props": {
+            "name": [
+                "?name",
+                "?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name. "
+            ],
+            "unit": [
+                "?unit",
+                "?observableProperty a sosa:ObservableProperty. ?observableProperty qudt:unit ?unit. "
+            ],
+            "sensor name": [
+                "?sensorName",
+                "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor foaf:name ?sensorName. "
+            ],
+            "platform mac address": [
+                "?macAddress",
+                "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress. "
+            ],
+            "platform serial number": [
+                "?serialNumber",
+                "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber. "
+            ],
+            "platform device category": [
+                "?deviceCategory",
+                "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory. "
+            ],
+            "platform name": [
+                "?platformName",
+                "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName. "
+            ],
+            "platform manufacturer": [
+                "?manufacturer",
+                "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:manufacturer ?manufacturer. "
+            ],
+            "platform product type": [
+                "?productType",
+                "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:productType ?productType. "
+            ],
+            "smart object name": [
+                "?smartObjectName",
+                "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. "
+            ]
+        },
+        "filter": {
+            "equal to": {
+                "sensor name": [
+                    "ActivePower3",
+                    "ActivePower2",
+                    "ActivePower1"
+                ],
+                "name": [
+                    "ActivePower",
+                    "PowerFactor",
+                    "TotalActiveEnergyConsumed",
+                    "TotalActivePower",
+                    "TotalApparentPower",
+                    "TotalReactiveEnergyConsumed",
+                    "TotalReactivePower",
+                    "Current"
+                ]
+            },
+            "less than": {},
+            "greater than": {},
+            "in": {
+                "name": [
+                    [
+                        "ActivePower",
+                        "PowerFactor",
+                        "Current"
+                    ]
+                ]
+            }
+        }
+    },
+    "smart object": {
+        "props": {
+            "name": [
+                "?name",
+                "?smartObject a semioe:SmartObject. ?smartObject foaf:name ?name."
+            ],
+            "platform name": [
+                "?platformName",
+                "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName."
+            ],
+            "mac address": [
+                "?macAddress",
+                "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress. "
+            ],
+            "serial number": [
+                "?serialNumber",
+                "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber. "
+            ],
+            "sensor name": [
+                "?sensorName",
+                "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName. "
+            ],
+            "observed property": [
+                "?observedProperty",
+                "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty. "
+            ],
+            "unit": [
+                "?unit",
+                "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit. "
+            ],
+            "device category": [
+                "?deviceCategory",
+                "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory. "
+            ],
+            "manufacturer": [
+                "?manufacturer",
+                "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:manufacturer ?manufacturer. "
+            ],
+            "product type": [
+                "?productType",
+                "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType. "
+            ]
+        },
+        "filter": {
+            "equal to": {
+                "sensor name": [
+                    "ActivePower3",
+                    "ActivePower2",
+                    "ActivePower1"
+                ],
+                "unit": [
+                    "kvarh",
+                    "var",
+                    "A"
+                ]
+            },
+            "less than": {},
+            "greater than": {},
+            "in": {
+                "unit": [
+                    [
+                        "W",
+                        "Dimensionless than",
+                        "kWh",
+                        "VA"
+                    ]
+                ]
+            }
+        }
+    },
+    "result": {
+        "props": {
+            "date and time": [
+                "?resultTime",
+                "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:resultTime ?resultTime. "
+            ],
+            "date": [
+                "?date",
+                "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"/\", STR(month(?dateTime)), \"/\", STR(day(?dateTime))) AS ?date)."
+            ],
+            "time": [
+                "?time",
+                "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time)."
+            ],
+            "quality": [
+                "?quality",
+                "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation ioeT:quality ?quality. "
+            ],
+            "sensor name": [
+                "?sensorName",
+                "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:madeBySensor ?sensor. ?sensor foaf:name ?sensorName. "
+            ],
+            "smart object name": [
+                "?smartObjectName",
+                "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. "
+            ]
+        },
+        "filter": {
+            "equal to": {
+                "sensor name": [
+                    "ActivePower3",
+                    "ActivePower2",
+                    "ActivePower1"
+                ],
+                "quality": [
+                    "Buona"
+                ]
+            },
+            "less than": {},
+            "greater than": {},
+            "in": {
+                "sensor name": [
+                    [
+                        "ActivePower3",
+                        "ActivePower2",
+                        "ActivePower1"
+                    ]
+                ]
+            }
+        }
+    }
+}

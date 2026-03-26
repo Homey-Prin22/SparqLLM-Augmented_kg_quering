@@ -1,0 +1,173 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt#> .
+@prefix semioe: <http://w3id.org/semioe#>.
+@prefix ddo: <https://www.semanticdesktop.org/ontologies/2011/10/05/ddo/v1.0/#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ioeT: <urn:ioeThesis/> .
+
+
+# Classes
+sosa:ObservableProperty a rdfs:Class ;
+  rdfs:label "ObservableProperty" ;
+  rdfs:comment "A property that can be observed." .
+
+sosa:Observation a rdfs:Class ;
+    rdfs:label "Observation" ;
+    rdfs:comment "An act of observing a property." .
+
+sosa:Sensor a rdfs:Class ;
+    rdfs:label "Sensor" ;
+    rdfs:comment "A device that observes a property." .
+
+sosa:Result a rdfs:Class ;
+    rdfs:label "Result" ;
+    rdfs:comment "The result of an observation." .
+
+sosa:Platform a rdfs:Class ;
+    rdfs:label "Platform" ;
+    rdfs:comment "A platform that hosts sensors." .
+
+semioe:SmartObject a rdfs:Class ;
+    rdfs:label "SmartObject" ;
+    rdfs:comment "A smart object that includes sensors." .
+
+# Properties
+
+sosa:resultTime a rdf:Property ;
+    rdfs:label "resultTime" ;
+    rdfs:comment "The time instant at which the result was generated." ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range xsd:dateTime .
+
+sosa:isObservedBy a rdf:Property ;
+    rdfs:label "isObservedBy" ;
+    rdfs:comment "The property that relates an ObservableProperty to a Sensor." ;
+    rdfs:domain sosa:ObservableProperty ;
+    rdfs:range sosa:Sensor .
+
+sosa:hasResult a rdf:Property ;
+    rdfs:label "hasResult" ;
+    rdfs:comment "The property that relates an Observation to a Result." ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range sosa:Result .
+
+sosa:observedProperty a rdf:Property ;
+    rdfs:label "observedProperty" ;
+    rdfs:comment "The property that relates an Observation to an ObservableProperty." ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range sosa:ObservableProperty .
+
+sosa:madeBySensor a rdf:Property ;
+    rdfs:label "madeBySensor" ;
+    rdfs:comment "The property that relates an Observation to a Sensor." ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range sosa:Sensor .
+
+sosa:isHostedBy a rdf:Property ;
+    rdfs:label "isHostedBy" ;
+    rdfs:comment "The property that relates an Observation to a Platform." ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range sosa:Platform .
+
+sosa:observes a rdf:Property ;
+    rdfs:label "observes" ;
+    rdfs:comment "The property that relates a Sensor to an ObservableProperty." ;
+    rdfs:domain sosa:Sensor ;
+    rdfs:range sosa:ObservableProperty .
+
+sosa:madeObservation a rdf:Property ;
+    rdfs:label "madeObservation" ;
+    rdfs:comment "The property that relates a Sensor to an Observation." ;
+    rdfs:domain sosa:Sensor ;
+    rdfs:range sosa:Observation .
+
+sosa:hasSimpleResult a rdf:Property ;
+    rdfs:label "hasSimpleResult" ;
+    rdfs:comment "The property that relates a Result to a measurement." ;
+    rdfs:domain sosa:Result ;
+    rdfs:range xsd:double .
+
+sosa:isResultOf a rdf:Property ;
+    rdfs:label "isResultOf" ;
+    rdfs:comment "The property that relates a Result to an Observation." ;
+    rdfs:domain sosa:Result ;
+    rdfs:range sosa:Observation .
+
+sosa:hosts a rdf:Property ;
+    rdfs:label "hosts" ;
+    rdfs:comment "The property that relates a Platform to a Sensor." ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range sosa:Sensor .
+
+semioe:includedIn a rdf:Property ;
+    rdfs:label "includedIn" ;
+    rdfs:comment "The property that relates a Platform to a SmartObject." ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range semioe:SmartObject .
+
+qudt:unit a rdf:Property ;
+    rdfs:label "unit" ;
+    rdfs:comment "The unit of measurement of the property." ;
+    rdfs:domain sosa:ObservableProperty ;
+    rdfs:range xsd:string .
+
+
+ddo:deviceID a rdf:Property ;
+    rdfs:label "device ID" ;
+    rdfs:comment "A unique identifier for the device." ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string .     # Device ID is represented as a literal value
+
+ddo:macAddress a rdf:Property ;
+    rdfs:label "MAC address" ;
+    rdfs:comment "The MAC address of the device." ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string .     # MAC address as a literal (e.g., a string)
+
+foaf:name a rdf:Property ;
+    rdfs:label "device name" ;
+    rdfs:comment "The name of the device." ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string .     # Name is a literal value
+
+# Custom properties
+ioeT:quality a rdf:Property ;
+    rdfs:label "quality" ;
+    rdfs:comment "The quality of the observation." ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range xsd:string .
+
+ioeT:deviceCategory a rdf:Property ;
+    rdfs:label "device category" ;
+    rdfs:comment "The category of the device, describing its type or function." ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string .     # Custom property for device category, can link to a literal value
+
+ioeT:productType a rdf:Property ;
+    rdfs:label "product type" ;
+    rdfs:comment "The type of the product" ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string .     # Product type is represented as a literal (e.g., a string)
+
+
+ioeT:serialNumber a rdf:Property ;
+    rdfs:label "serial number" ;
+    rdfs:comment "The serial number of the device." ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string .     # Serial number is a literal value
+
+ioeT:manufacturer a rdf:Property ;
+    rdfs:label "manufacturer" ;
+    rdfs:comment "The manufacturer of the device." ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string . 
+
+
+ioeT:includes a rdf:Property ;
+    rdfs:label "includes" ;
+    rdfs:comment "The property that relates a SmartObject to a Platform. " ;
+    rdfs:domain semioe:SmartObject ;
+    rdfs:range sosa:Platform .

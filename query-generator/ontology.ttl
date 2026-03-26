@@ -1,0 +1,120 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt#> .
+@prefix semioe: <http://w3id.org/semioe#>.
+@prefix ddo: <https://www.semanticdesktop.org/ontologies/2011/10/05/ddo/v1.0/#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ioeT: <urn:ioeThesis/> .
+
+
+# Classes
+sosa:ObservableProperty a rdfs:Class .
+
+sosa:Observation a rdfs:Class .
+
+sosa:Sensor a rdfs:Class .
+
+sosa:Result a rdfs:Class .
+
+sosa:Platform a rdfs:Class .
+
+semioe:SmartObject a rdfs:Class .
+
+# Properties
+
+sosa:resultTime a rdf:Property ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range xsd:dateTime .
+
+sosa:isObservedBy a rdf:Property ;
+    rdfs:domain sosa:ObservableProperty ;
+    rdfs:range sosa:Sensor .
+
+sosa:hasResult a rdf:Property ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range sosa:Result .
+
+sosa:observedProperty a rdf:Property ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range sosa:ObservableProperty .
+
+sosa:madeBySensor a rdf:Property ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range sosa:Sensor .
+
+sosa:isHostedBy a rdf:Property ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range sosa:Platform .
+
+sosa:observes a rdf:Property ;
+    rdfs:domain sosa:Sensor ;
+    rdfs:range sosa:ObservableProperty .
+
+sosa:madeObservation a rdf:Property ;
+    rdfs:domain sosa:Sensor ;
+    rdfs:range sosa:Observation .
+
+sosa:hasSimpleResult a rdf:Property ;
+    rdfs:domain sosa:Result ;
+    rdfs:range xsd:double .
+
+sosa:isResultOf a rdf:Property ;
+    rdfs:domain sosa:Result ;
+    rdfs:range sosa:Observation .
+
+sosa:hosts a rdf:Property ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range sosa:Sensor .
+
+semioe:includedIn a rdf:Property ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range semioe:SmartObject .
+
+qudt:unit a rdf:Property ;
+    rdfs:domain sosa:ObservableProperty ;
+    rdfs:range xsd:string .
+
+
+ddo:deviceID a rdf:Property ; ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string .    
+ddo:macAddress a rdf:Property ; ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string .     
+
+foaf:name a rdf:Property ; ;
+      ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string .    
+
+# Custom properties
+ioeT:quality a rdf:Property ;
+      ;
+    rdfs:domain sosa:Observation ;
+    rdfs:range xsd:string .
+
+ioeT:deviceCategory a rdf:Property ; ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string .    
+
+ioeT:productType a rdf:Property ; ;
+      ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string .    
+
+
+ioeT:serialNumber a rdf:Property ; ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string .    
+
+ioeT:manufacturer a rdf:Property ;
+      ;
+    rdfs:domain sosa:Platform ;
+    rdfs:range xsd:string . 
+
+
+ioeT:includes a rdf:Property ;
+    rdfs:domain semioe:SmartObject ;
+    rdfs:range sosa:Platform .

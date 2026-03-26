@@ -1,0 +1,674 @@
+[
+    {
+        "question": "List all sensors and the device category of their platform.",
+        "query": "SELECT ?sensorName ?deviceCategory WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?sensorName. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory }",
+        "n_results": "15",
+        "type": "Simple",
+        "entity": "Sensor"
+    },
+    {
+        "question": "List all sensors and the properties they observe and the unit of the property.",
+        "query": "SELECT ?sensorName ?property?unit WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?sensorName. ?sensor sosa:observes ?observableProperty. ?observableProperty foaf:name ?property. ?observableProperty qudt:unit ?unit.}",
+        "n_results": "15",
+        "type": "Simple",
+        "entity": "Sensor"
+    },
+    {
+        "question": "What is the smart object of each sensor?",
+        "query": "SELECT ?sensorName ?smartObjectName WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?sensorName. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName.}",
+        "n_results": "15",
+        "type": "Simple",
+        "entity": "Sensor"
+    },
+    {
+        "question": "List all sensors and the serial number of their platform.",
+        "query": "SELECT ?sensorName ?serialNumber WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?sensorName. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber }",
+        "n_results": "15",
+        "type": "Simple",
+        "entity": "Sensor"
+    },
+    {
+        "question": "What is the name of all sensors?",
+        "query": "SELECT ?sensorName WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?sensorName. }",
+        "n_results": "15",
+        "type": "Simple",
+        "entity": "Sensor"
+    },
+    {
+        "question": "List all sensors and the properties they observe.",
+        "query": "SELECT ?sensorName ?property WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?sensorName. ?sensor sosa:observes ?observableProperty. ?observableProperty foaf:name ?property. }",
+        "n_results": "15",
+        "type": "Simple",
+        "entity": "Sensor"
+    },
+    {
+        "question": "What is the platform of each sensor?",
+        "query": "SELECT ?sensorName ?platformName WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?sensorName. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName. }",
+        "n_results": "30",
+        "type": "Simple",
+        "entity": "Sensor"
+    },
+    {
+        "question": "List all sensors and the product type of their platform.",
+        "query": "SELECT ?sensorName ?productType WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?sensorName. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:productType ?productType }",
+        "n_results": "15",
+        "type": "Simple",
+        "entity": "Sensor"
+    },
+    {
+        "question": "Which sensors are hosted by platform 'Stand102_103'?",
+        "query": "SELECT ?sensorName WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?platform foaf:name ?name. ?sensor foaf:name ?sensorName. FILTER(?name = 'Stand102_103') }",
+        "n_results": "15",
+        "type": "Medium",
+        "entity": "Sensor"
+    },
+    {
+        "question": "What sensors are hosted by platforms with device category 'ECUBE'?",
+        "query": "SELECT ?sensorName WHERE { ?platform a sosa:Platform. ?platform ioeT:deviceCategory ?deviceCategory. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName. filter(?deviceCategory='ECUBE') }",
+        "n_results": "15",
+        "type": "Medium",
+        "entity": "Sensor"
+    },
+    {
+        "question": "List all sensors and the properties they observe. filter the results to only show sensors that observe properties with unit equal to 'A'.",
+        "query": "SELECT ?sensorName ?propertyName WHERE { ?sensor a sosa:Sensor. ?sensor sosa:observes ?property. ?sensor foaf:name ?sensorName. ?property foaf:name ?propertyName.  ?property qudt:unit ?unit. filter(?unit='A') }",
+        "n_results": "4",
+        "type": "Medium",
+        "entity": "Sensor"
+    },
+    {
+        "question": "What sensors observed properties before the date '2022-01-01T00:00:00'?",
+        "query": "SELECT ?sensorName WHERE{?sensor a sosa:Sensor ?sensor foaf:name ?sensorName. ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?resultTime. filter(?resultTime <='2024-01-01T00:00:00'^^xsd:dateTime)}",
+        "n_results": "15",
+        "type": "Medium",
+        "entity": "Sensor"
+    },
+    {
+        "question": "Which sensors are hosted by platform with serial number '1' ?",
+        "query": "SELECT ?sensorName WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?platform ioeT:serialNumber ?serialNumber. ?sensor foaf:name ?sensorName. FILTER(?serialNumber = '1') }",
+        "n_results": "15",
+        "type": "Medium",
+        "entity": "Sensor"
+    },
+    {
+        "question": "Which sensors observes the property 'Current'?",
+        "query": "SELECT ?sensorName WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?sensorName. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName FILTER(?propertyName='Current') }",
+        "n_results": "15",
+        "type": "Medium",
+        "entity": "Sensor"
+    },
+    {
+        "question": "Which sensors belong to the smart object 'IP_MQTT_CONNECTOR'?",
+        "query": "SELECT ?sensorName ?smartObjectName WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?sensorName. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. filter(?smartObjectName='IP_MQTT_CONNECTOR') }",
+        "n_results": "15",
+        "type": "Medium",
+        "entity": "Sensor"
+    },
+    {
+        "question": "whcih sensors are hosted by the platform with device category 'ECUBE'?",
+        "query": "SELECT ?sensorName ?deviceCategory WHERE { ?sensor a sosa:Sensor. ?sensor foaf:name ?sensorName. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory filter(?deviceCategory='ECUBE') }",
+        "n_results": "15",
+        "type": "Medium",
+        "entity": "Sensor"
+    },
+    {
+        "question": "What is the total number of sensors hosted by each platform?",
+        "query": "SELECT ?platformName (COUNT(?sensor) AS ?sensorCount) WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?platform foaf:name ?platformName. } GROUP BY ?platformName",
+        "n_results": "2",
+        "type": "Complex",
+        "entity": "Sensor"
+    },
+    {
+        "question": "What is the maximum value observed by each sensor?",
+        "query": "SELECT ?sensorName (MAX(?value) AS ?maxValue) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?sensor foaf:name ?sensorName. } GROUP BY ?sensorName",
+        "n_results": "15",
+        "type": "Complex",
+        "entity": "Sensor"
+    },
+    {
+        "question": "how many observations are made by each sensor before the date '2022-01-01T00:00:00'?",
+        "query": " SELECT ?sensorName (COUNT(DISTINCT ?observation) AS ?count) WHERE {   ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?sensor foaf:name ?sensorName. ?observation sosa:resultTime ?resultTime   filter(?resultTime<'2022-01-01T00:00:00'^^xsd:dateTime)   }GROUP BY ?sensorName",
+        "n_results": "15",
+        "type": "Complex",
+        "entity": "Sensor"
+    },
+    {
+        "question": "how many observations are made by each sensor before the year 2023?",
+        "query": " SELECT ?sensorName (COUNT(DISTINCT ?observation) AS ?count) WHERE {   ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?sensor foaf:name ?sensorName. ?observation sosa:resultTime ?resultTime   filter(?resultTime<='2024-01-01T00:00:00'^^xsd:dateTime)   }GROUP BY ?sensorName",
+        "n_results": "15",
+        "type": "Complex",
+        "entity": "Sensor"
+    },
+    {
+        "question": "How many observations with quality equal to 'Buona' are made by each sensor?",
+        "query": "SELECT ?sensor (COUNT(?observation) AS ?observationCount) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation ioeT:quality ?quality. FILTER(?quality ='Buona')} GROUP BY ?sensor",
+        "n_results": "2",
+        "type": "Complex",
+        "entity": "Sensor"
+    },
+    {
+        "question": "What is the mean value observed by each sensor?",
+        "query": "SELECT ?sensorName (AVG(?value) AS ?avgValue) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?sensor foaf:name ?sensorName. } GROUP BY ?sensorName",
+        "n_results": "15",
+        "type": "Complex",
+        "entity": "Sensor"
+    },
+    {
+        "question": "lists all sensors that made at least 100 observations, along with the number of observations made.",
+        "query": "SELECT ?sensorName (COUNT(DISTINCT ?observation) AS ?count) WHERE {   ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?sensor foaf:name ?sensorName. ?observation sosa:resultTime ?resultTime}GROUP BY ?sensorName HAVING (COUNT(DISTINCT ?observation) >= 100)",
+        "n_results": "11",
+        "type": "Complex",
+        "entity": "Sensor"
+    },
+    {
+        "question": "how many observations are made by each sensor after the year 2022?",
+        "query": " SELECT ?sensorName (COUNT(DISTINCT ?observation) AS ?count) WHERE {   ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?sensor foaf:name ?sensorName. ?observation sosa:resultTime ?resultTime   filter(?resultTime>='2023-01-01T00:00:00'^^xsd:dateTime)   }GROUP BY ?sensorName",
+        "n_results": "11",
+        "type": "Complex",
+        "entity": "Sensor"
+    },
+    {
+        "question": "What platforms are hosting sensors?",
+        "query": "SELECT ?platformName WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?platform foaf:name ?platformName. }",
+        "n_results": "2",
+        "type": "Simple",
+        "entity": "Platform"
+    },
+    {
+        "question": "What is the name of all platforms?",
+        "query": "SELECT ?platformName WHERE { ?platform a sosa:Platform. ?platform foaf:name ?platformName. }",
+        "n_results": "2",
+        "type": "Simple",
+        "entity": "Platform"
+    },
+    {
+        "question": "What is the manufacturer of each platform?",
+        "query": "SELECT ?platformName ?manufacturer WHERE { ?platform a sosa:Platform. ?platform foaf:name ?platformName. ?platform ioeT:manufacturer ?manufacturer. }",
+        "n_results": "2",
+        "type": "Simple",
+        "entity": "Platform"
+    },
+    {
+        "question": "What properties are observed by each platform?",
+        "query": "SELECT ?platformName ?propertyName WHERE { ?platform a sosa:Platform. ?platform foaf:name ?platformName. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName.}",
+        "n_results": "30",
+        "type": "Simple",
+        "entity": "Platform"
+    },
+    {
+        "question": "Lists all platforms along with their name, serial number and product type",
+        "query": "SELECT ?platformName ?serialNumber ?productType WHERE { ?platform a sosa:Platform. ?platform foaf:name ?platformName. ?platform ioeT:serialNumber ?serialNumber. ?platform ioeT:productType ?productType }",
+        "n_results": "2",
+        "type": "Simple",
+        "entity": "Platform"
+    },
+    {
+        "question": "What is the device id of all platforms?",
+        "query": "SELECT ?deviceId WHERE { ?platform a sosa:Platform. ?platform ddo:deviceID ?deviceId. }",
+        "n_results": "1",
+        "type": "Simple",
+        "entity": "Platform"
+    },
+    {
+        "question": "What is the device category of each platform?",
+        "query": "SELECT ?platformName ?deviceCategory WHERE { ?platform a sosa:Platform. ?platform foaf:name ?platformName. ?platform ioeT:deviceCategory ?deviceCategory. }",
+        "n_results": "2",
+        "type": "Simple",
+        "entity": "Platform"
+    },
+    {
+        "question": "What is the smart object of each platform?",
+        "query": "SELECT ?platformName ?name WHERE { ?platform a sosa:Platform. ?platform foaf:name ?platformName. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?name}",
+        "n_results": "2",
+        "type": "Simple",
+        "entity": "Platform"
+    },
+    {
+        "question": "Which platforms are included in the smart object 'IP_MQTT_CONNECTOR'?",
+        "query": "SELECT ?platformName WHERE { ?platform a sosa:Platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. ?platform foaf:name ?platformName. filter(?smartObjectName='IP_MQTT_CONNECTOR') }",
+        "n_results": "2",
+        "type": "Medium",
+        "entity": "Platform"
+    },
+    {
+        "question": "Which platforms hosts the sensor 'ActivePower1'?",
+        "query": "SELECT ?platformName WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName.  ?platform foaf:name ?platformName. FILTER(?sensorName = 'ActivePower1')}",
+        "n_results": "1",
+        "type": "Medium",
+        "entity": "Platform"
+    },
+    {
+        "question": "Which platforms have sensors that made observations in the last month?",
+        "query": "SELECT ?platformName WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. ?observation sosa:resultTime ?time. ?platform foaf:name ?platformName. FILTER(?time >= NOW() - 'P1M'^^xsd:duration)}",
+        "n_results": "0",
+        "type": "Medium",
+        "entity": "Platform"
+    },
+    {
+        "question": "Which platforms host sensors that observe the property 'TotalReactivePower'?",
+        "query": "SELECT ?platformName WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName. ?platform foaf:name ?platformName. filter(?propertyName='TotalReactivePower') }",
+        "n_results": "2",
+        "type": "Medium",
+        "entity": "Platform"
+    },
+    {
+        "question": "Which platforms have more than 5 sensors hosted?",
+        "query": "SELECT ?platformName WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?platform foaf:name ?platformName. } GROUP BY ?platformName HAVING (COUNT(?sensor) > 5)",
+        "n_results": "2",
+        "type": "Medium",
+        "entity": "Platform"
+    },
+    {
+        "question": "Which platforms have sensors that observed the property 'Current' in the last month?",
+        "query": "SELECT ?platformName WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. ?observation sosa:resultTime ?time. ?platform foaf:name ?platformName. FILTER(?time >= NOW() - 'P1M'^^xsd:duration && ?propertyName = 'Current')}",
+        "n_results": "0",
+        "type": "Medium",
+        "entity": "Platform"
+    },
+    {
+        "question": "Which platforms observes less than 5 observable properties?",
+        "query": "SELECT ?platformName (COUNT(?property) as ?numProperties) WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?property. ?platform foaf:name ?platformName. } GROUP BY ?platformName HAVING (COUNT(?property) < 5)",
+        "n_results": "0",
+        "type": "Medium",
+        "entity": "Platform"
+    },
+    {
+        "question": "List all platforms along with the number of sensors hosted.",
+        "query": "SELECT ?platformName (COUNT(?sensor) AS ?sensorCount) WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?platform foaf:name ?platformName. } GROUP BY ?platformName",
+        "n_results": "2",
+        "type": "Complex",
+        "entity": "Platform"
+    },
+    {
+        "question": "List platforms and the total number of sensors they host that observe the  property 'TotalReactivePower'.",
+        "query": "SELECT ?platformName (COUNT(?sensor) AS ?sensorCount) WHERE { ?platform a sosa:Platform. ?platform foaf:name ?platformName. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName. filter(?propertyName='TotalReactivePower') } GROUP BY ?platformName",
+        "n_results": "2",
+        "type": "Complex",
+        "entity": "Platform"
+    },
+    {
+        "question": "What is the average number of sensors hosted per platform?",
+        "query": "SELECT (AVG(?sensorCount) AS ?averageSensors) WHERE { SELECT ?platform (COUNT(?sensor) AS ?sensorCount) WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. } GROUP BY ?platform }",
+        "n_results": "1",
+        "type": "Complex",
+        "entity": "Platform"
+    },
+    {
+        "question": "List platforms and the total number of sensors they host that observe the  property 'ActivePower'.",
+        "query": "SELECT ?platformName (COUNT(?sensor) AS ?sensorCount) WHERE { ?platform a sosa:Platform. ?platform foaf:name ?platformName. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName. filter(?propertyName='ActivePower') } GROUP BY ?platformName",
+        "n_results": "2",
+        "type": "Complex",
+        "entity": "Platform"
+    },
+    {
+        "question": "List all platforms along with the number of properties observed.",
+        "query": "SELECT ?platformName (COUNT(?sensor) AS ?sensorCount) WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?platform foaf:name ?platformName. } GROUP BY ?platformName",
+        "n_results": "2",
+        "type": "Complex",
+        "entity": "Platform"
+    },
+    {
+        "question": "List platforms and the total number of sensors they host that observe the  property 'TotalActivePower'.",
+        "query": "SELECT ?platformName (COUNT(?sensor) AS ?sensorCount) WHERE { ?platform a sosa:Platform. ?platform foaf:name ?platformName. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName. filter(?propertyName='TotalActivePower') } GROUP BY ?platformName",
+        "n_results": "2",
+        "type": "Complex",
+        "entity": "Platform"
+    },
+    {
+        "question": "What is the number of sensors hosted per platform?",
+        "query": "SELECT ?platform(count(?sensor) AS ?averageSensors) WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. } GROUP BY ?platform ",
+        "n_results": "1",
+        "type": "Complex",
+        "entity": "Platform"
+    },
+    {
+        "question": "List platforms and the total number of sensors they host that observe the  property 'Current'.",
+        "query": "SELECT ?platformName (COUNT(?sensor) AS ?sensorCount) WHERE { ?platform a sosa:Platform. ?platform foaf:name ?platformName. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName. filter(?propertyName='Current') } GROUP BY ?platformName",
+        "n_results": "2",
+        "type": "Complex",
+        "entity": "Platform"
+    },
+    {
+        "question": "Which platforms observes more than 10 observable properties?",
+        "query": "SELECT ?platformName (COUNT(?property) as ?numProperties) WHERE { ?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?property. ?platform foaf:name ?platformName. } GROUP BY ?platformName HAVING (COUNT(?property) >= 10)",
+        "n_results": "2",
+        "type": "Medium",
+        "entity": "Platform"
+    },
+    {
+        "question": "list the observable properties and their unit.",
+        "query": "SELECT ?propertyName ?unit WHERE { ?property a sosa:ObservableProperty. ?property foaf:name ?propertyName. ?property qudt:unit ?unit. }",
+        "n_results": "8",
+        "type": "Simple",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "Show the unit of all observable properties?",
+        "query": "SELECT ?unit WHERE { ?property a sosa:ObservableProperty. ?property qudt:unit ?unit.}",
+        "n_results": "8",
+        "type": "Simple",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "Show for each property the name and mac address of platform that observes them.",
+        "query": "SELECT ?propertyName ?macAddress WHERE { ?property a sosa:ObservableProperty. ?property foaf:name ?propertyName. ?property sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress. }",
+        "n_results": "15",
+        "type": "Simple",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "Show the property name and the name of the platform that observes them.",
+        "query": "SELECT ?propertyName ?platformName WHERE { ?property a sosa:ObservableProperty. ?property foaf:name ?propertyName. ?property sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName. }",
+        "n_results": "30",
+        "type": "Simple",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "What observable properties are present?",
+        "query": "SELECT ?propertyName WHERE { ?property a sosa:ObservableProperty. ?property foaf:name ?propertyName. }",
+        "n_results": "8",
+        "type": "Simple",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "Show the unit and name of all observable properties?",
+        "query": "SELECT ?propertyName ?unit WHERE { ?property a sosa:ObservableProperty. ?property qudt:unit ?unit. ?property foaf:name ?propertyName. }",
+        "n_results": "8",
+        "type": "Simple",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "Show the name and sensor that observes each observable property.",
+        "query": "SELECT ?propertyName ?sensorName WHERE { ?property a sosa:ObservableProperty. ?property qudt:unit ?unit. ?property foaf:name ?propertyName. ?property sosa:isObservedBy ?sensor. ?sensor foaf:name ?sensorName}",
+        "n_results": "15",
+        "type": "Simple",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "Show the name and platform that observes each observable property.",
+        "query": "SELECT ?propertyName ?platformName WHERE { ?property a sosa:ObservableProperty. ?property foaf:name ?propertyName. ?property sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName. }",
+        "n_results": "30",
+        "type": "Simple",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "What observable properties are being monitored by sensors hosted on the platform 'Stand102_103'?",
+        "query": "SELECT ?propertyName WHERE { ?platform a sosa:Platform. ?platform foaf:name ?platformName. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName. filter(?platformName ='Stand102_103') }",
+        "n_results": "15",
+        "type": "Medium",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "What observable properties are being monitored after the date time '2022-02-09T00:00:00'?",
+        "query": "SELECT ?propertyName WHERE { ?observation a sosa:Observation. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. ?observation sosa:resultTime ?time. filter(?time>'2022-02-09T00:00:00'^^xsd:dateTime) }",
+        "n_results": "867885",
+        "type": "Medium",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "show the name and observation quality of the observable properties that have an observation quality different to 'Buona'",
+        "query": "SELECT ?propertyName ?quality WHERE { ?observation a sosa:Observation. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. ?observation ioeT:quality ?quality. filter(?quality != 'Buona') }",
+        "n_results": "0",
+        "type": "Medium",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "show the name and observation quality of the observable properties that have an observation quality equal to 'Buona'",
+        "query": "SELECT ?propertyName ?quality WHERE { ?observation a sosa:Observation. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. ?observation ioeT:quality ?quality. filter(?quality = 'Buona') }",
+        "n_results": "2553020",
+        "type": "Medium",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "What observable properties are being monitored by sensor 'Current1'?",
+        "query": "SELECT ?propertyName WHERE { ?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?propertyName. ?observableProperty sosa:isObservedBy ?sensor. ?sensor foaf:name ?sensorName. filter(?sensorName ='Current1')}",
+        "n_results": "1",
+        "type": "Medium",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "What observable properties are being monitored before the date time '2022-02-09T00:00:00'?",
+        "query": "SELECT ?propertyName WHERE { ?observation a sosa:Observation. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. ?observation sosa:resultTime ?time. filter(?time<'2022-02-09T00:00:00'^^xsd:dateTime) }",
+        "n_results": "1685135",
+        "type": "Medium",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "show the unit and observation quality of the observable properties that have an observation quality different to 'Buona'",
+        "query": "SELECT ?unit ?quality WHERE { ?observation a sosa:Observation. ?observation sosa:observedProperty ?property. ?property qudt:unit ?unit. ?observation ioeT:quality ?quality. filter(?quality != 'Buona') }",
+        "n_results": "0",
+        "type": "Medium",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "What observable properties are being monitored after the date time '2023-02-09T00:00:00'?",
+        "query": "SELECT ?propertyName WHERE { ?observation a sosa:Observation. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. ?observation sosa:resultTime ?time. filter(?time>'2022-02-09T00:00:00'^^xsd:dateTime) }",
+        "n_results": "867885",
+        "type": "Medium",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "group the observable properties by name and  count the number of sensors monitoring it. show only the properties monitored by more than one sensor",
+        "query": "SELECT ?propertyName (COUNT(?sensor) AS ?sensorCount) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName. } GROUP BY ?propertyName HAVING (COUNT(?sensor) > 2)",
+        "n_results": "3",
+        "type": "Complex",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "group the observable properties by unit and show the maximum value observed.",
+        "query": " SELECT ?unit (MAX(?value) AS ?average) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?sensor sosa:observes ?property. ?property qudt:unit ?unit. } GROUP BY ?unit",
+        "n_results": "7",
+        "type": "Complex",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "group the observable properties and show the name and the average value observed, different from 0.",
+        "query": "SELECT ?propertyName (AVG(?value) AS ?minValue) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName. } GROUP BY ?propertyName HAVING (?minValue != 0)",
+        "n_results": "8",
+        "type": "Complex",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "group the observable properties and show the name and the maximum value observed",
+        "query": "SELECT ?propertyName (MAX(?value) AS ?maxValue) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName. } GROUP BY ?propertyName",
+        "n_results": "8",
+        "type": "Complex",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "group the observable properties by name and  count the number of sensors monitoring it.",
+        "query": "SELECT ?propertyName (COUNT(?sensor) AS ?sensorCount) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName. } GROUP BY ?propertyName",
+        "n_results": "8",
+        "type": "Complex",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "group the observable properties by unit and show the average value observed.",
+        "query": " SELECT ?unit (AVG(?value) AS ?average) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?sensor sosa:observes ?property. ?property qudt:unit ?unit. } GROUP BY ?unit",
+        "n_results": "7",
+        "type": "Complex",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "group the observable properties and show the name and the minimum value observed, different from 0.",
+        "query": "SELECT ?propertyName (MIN(?value) AS ?minValue) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName. } GROUP BY ?propertyName HAVING (?minValue != 0)",
+        "n_results": "3",
+        "type": "Complex",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "group the observable properties and show the name and the maximum value observed, different from 0.",
+        "query": "SELECT ?propertyName (MAX(?value) AS ?maxValue) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?sensor sosa:observes ?property. ?property foaf:name ?propertyName. } GROUP BY ?propertyName HAVING (?minValue != 0)",
+        "n_results": "8",
+        "type": "Complex",
+        "entity": "Observable Property"
+    },
+    {
+        "question": "show the observation result date time, the measured value and the unit of the observations",
+        "query": "SELECT ?resultTime ?value ?unit WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value.?observation sosa:observedProperty ?property. ?property qudt:unit ?unit. }",
+        "n_results": "2553020",
+        "type": "Simple",
+        "entity": "Observation"
+    },
+    {
+        "question": "show the quality, the sensor name and the measured value of the observations",
+        "query": "SELECT ?quality ?sensorName ?value WHERE { ?observation a sosa:Observation. ?observation ioeT:quality ?quality. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?sensor sosa:madeObservation ?observation. ?sensor foaf:name ?sensorName. }",
+        "n_results": "2553020",
+        "type": "Simple",
+        "entity": "Observation"
+    },
+    {
+        "question": "Show property name, measured value and result date time of the observations",
+        "query": "SELECT ?propertyName ?value ?resultTime WHERE { ?observation a sosa:Observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. ?observation sosa:resultTime ?resultTime. }",
+        "n_results": "2553020",
+        "type": "Simple",
+        "entity": "Observation"
+    },
+    {
+        "question": "Show property name, measured value, platform name and result date time of the observations",
+        "query": "SELECT ?propertyName ?value ?resultTime ?platformName WHERE { ?observation a sosa:Observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. ?observation sosa:resultTime ?resultTime. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName. }",
+        "n_results": "5106040",
+        "type": "Simple",
+        "entity": "Observation"
+    },
+    {
+        "question": "show the observation result date time and the measured value of the observations",
+        "query": "SELECT ?resultTime ?value WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value.}",
+        "n_results": "2553020",
+        "type": "Simple",
+        "entity": "Observation"
+    },
+    {
+        "question": "show the quality, the sensor name  of the observations",
+        "query": "SELECT ?quality ?sensorName  WHERE { ?observation a sosa:Observation. ?observation ioeT:quality ?quality. ?observation sosa:hasResult ?result. ?sensor sosa:madeObservation ?observation. ?sensor foaf:name ?sensorName. }",
+        "n_results": "2553020",
+        "type": "Simple",
+        "entity": "Observation"
+    },
+    {
+        "question": "Show property name and measured value of the observations",
+        "query": "SELECT ?propertyName ?value  WHERE { ?observation a sosa:Observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName.}",
+        "n_results": "2553020",
+        "type": "Simple",
+        "entity": "Observation"
+    },
+    {
+        "question": "Show measured value and platform name and result date time of the observations",
+        "query": "SELECT ?value ?resultTime ?platformName WHERE { ?observation a sosa:Observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?observation sosa:resultTime ?resultTime. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName. }",
+        "n_results": "5106040",
+        "type": "Simple",
+        "entity": "Observation"
+    },
+    {
+        "question": "Which observations were made by the smart object 'IP_MQTT_CONNECTOR'?",
+        "query": " SELECT ?smartObjectName ?resultTime WHERE { ?observation a sosa:Observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. ?observation sosa:resultTime ?resultTime filter (?smartObjectName='IP_MQTT_CONNECTOR') }",
+        "n_results": "2553020",
+        "type": "Medium",
+        "entity": "Observation"
+    },
+    {
+        "question": "show the observations result date time, unit of the observations filter the observations made in the last 10 months",
+        "query": "SELECT ?resultTime ?unit WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. ?observation sosa:observedProperty ?property. ?property qudt:unit ?unit. filter(?resultTime >= NOW() - 'P10M'^^xsd:duration) }",
+        "n_results": "145872",
+        "type": "Medium",
+        "entity": "Observation"
+    },
+    {
+        "question": "show the observation date time, measured value of the observations filter the observations that observes the observable property 'ActivePower'",
+        "query": "SELECT ?resultTime ?value  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. filter(?propertyName='ActivePower') }",
+        "n_results": "698394",
+        "type": "Medium",
+        "entity": "Observation"
+    },
+    {
+        "question": "show the observation date time, measured value of the observations filter the observations that are made by sensors hosted on platform 'Stand102_103'",
+        "query": "SELECT ?resultTime ?value  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName FILTER(?platformName='Stand102_103')}",
+        "n_results": "2553020",
+        "type": "Medium",
+        "entity": "Observation"
+    },
+    {
+        "question": "Which observations were made by the smart object 'IP_MQTT_CONNECTOR11'?",
+        "query": " SELECT ?smartObjectName ?resultTime WHERE { ?observation a sosa:Observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. ?observation sosa:resultTime ?resultTime filter (?smartObjectName='IP_MQTT_CONNECTOR11') }",
+        "n_results": "0",
+        "type": "Medium",
+        "entity": "Observation"
+    },
+    {
+        "question": "show the observations result date time, unit of the observations filter the observations made in the last 5 months",
+        "query": "SELECT ?resultTime ?unit WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. ?observation sosa:observedProperty ?property. ?property qudt:unit ?unit. filter(?resultTime >= NOW() - 'P5M'^^xsd:duration) }",
+        "n_results": "0",
+        "type": "Medium",
+        "entity": "Observation"
+    },
+    {
+        "question": "show the observation date time, measured value of the observations filter the observations that observes the observable property 'TotalReactivePower'",
+        "query": "SELECT ?resultTime ?value  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. filter(?propertyName='TotalReactivePower') }",
+        "n_results": "235046",
+        "type": "Medium",
+        "entity": "Observation"
+    },
+    {
+        "question": "show the observation date time, measured value of the observations filter the observations that are made by sensors hosted on platform 'Stand112_103'",
+        "query": "SELECT ?resultTime ?value  WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName FILTER(?platformName='Stand112_103')}",
+        "n_results": "0",
+        "type": "Medium",
+        "entity": "Observation"
+    },
+    {
+        "question": "group the observations by result time and observed property and show the maximum value observed",
+        "query": "SELECT ?resultTime ?propertyName (MAX(?value) AS ?averageValue) WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. } GROUP BY ?resultTime ?propertyName",
+        "n_results": "1655088",
+        "type": "Complex",
+        "entity": "Observation"
+    },
+    {
+        "question": "group the observations by observed property and show the minimum value observed",
+        "query": "SELECT ?propertyName (MIN(?value) AS ?minValue) WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. BIND(HOURS(?resultTime) AS ?hour).} GROUP BY ?hour ?propertyName",
+        "n_results": "8",
+        "type": "Complex",
+        "entity": "Observation"
+    },
+    {
+        "question": "group the observations by sensor and show the number of observations made by each sensor with quality different to 'Buona'",
+        "query": "SELECT ?sensorName (COUNT(?observation) AS ?count) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?sensor foaf:name ?sensorName. ?observation ioeT:quality ?quality. filter(?quality!='Buona') } GROUP BY ?sensorName",
+        "n_results": "0",
+        "type": "Complex",
+        "entity": "Observation"
+    },
+    {
+        "question": "group the observations by year and show the number of observations made in each month",
+        "query": "SELECT ?year (COUNT(?observation) AS ?count) WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(month(?dateTime) AS ?month) } GROUP BY ?month",
+        "n_results": "12",
+        "type": "Complex",
+        "entity": "Observation"
+    },
+    {
+        "question": "group the observations by result time and observed property and show the average value observed",
+        "query": "SELECT ?resultTime ?propertyName (AVG(?value) AS ?averageValue) WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. } GROUP BY ?resultTime ?propertyName",
+        "n_results": "1655088",
+        "type": "Complex",
+        "entity": "Observation"
+    },
+    {
+        "question": "group the observations by observed property and show the average value observed",
+        "query": "SELECT ?propertyName (AVG(?value) AS ?averageValue) WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?value. ?observation sosa:observedProperty ?property. ?property foaf:name ?propertyName. BIND(HOURS(?resultTime) AS ?hour).} GROUP BY ?hour ?propertyName",
+        "n_results": "8",
+        "type": "Complex",
+        "entity": "Observation"
+    },
+    {
+        "question": "group the observations by sensor and show the number of observations made by each sensor with quality 'Buona'",
+        "query": "SELECT ?sensorName (COUNT(?observation) AS ?count) WHERE { ?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?sensor foaf:name ?sensorName. ?observation ioeT:quality ?quality. filter(?quality='Buona') } GROUP BY ?sensorName",
+        "n_results": "15",
+        "type": "Complex",
+        "entity": "Observation"
+    },
+    {
+        "question": "group the observations by year and show the number of observations made in each year",
+        "query": "SELECT ?year (COUNT(?observation) AS ?count) WHERE { ?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(year(?dateTime) AS ?year) } GROUP BY ?year",
+        "n_results": "5",
+        "type": "Complex",
+        "entity": "Observation"
+    }
+]

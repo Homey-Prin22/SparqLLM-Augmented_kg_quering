@@ -1,0 +1,282 @@
+{
+    "observation": {
+        "date and time": [
+            "?resultTime",
+            "?observation a sosa:Observation. ?observation sosa:resultTime ?resultTime. "
+        ],
+        "date": [
+            "?date",
+            "?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"/\", STR(month(?dateTime)), \"/\", STR(day(?dateTime))) AS ?date)."
+        ],
+        "time": [
+            "?time",
+            "?observation a sosa:Observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time)."
+        ],
+        "quality": [
+            "?quality",
+            "?observation a sosa:Observation. ?observation ioeT:quality ?quality. "
+        ],
+        "name of the observable property": [
+            "?name",
+            "?observation a sosa:Observation. ?observation sosa:observedProperty ?observableProperty. ?observableProperty foaf:name ?name. "
+        ],
+        "unit of the observable property": [
+            "?unit",
+            "?observation a sosa:Observation. ?observation sosa:observedProperty ?observableProperty. ?observableProperty qudt:unit ?unit. "
+        ],
+        "measured value": [
+            "?measuredValue",
+            "?observation a sosa:Observation. ?observation sosa:hasResult ?result. ?result sosa:hasSimpleResult ?measuredValue. "
+        ],
+        "sensor name": [
+            "?sensorName",
+            "?observation a sosa:Observation. ?observation sosa:madeBySensor ?sensor. ?sensor foaf:name ?sensorName. "
+        ],
+        "platform mac address": [
+            "?macAddress",
+            "?observation a sosa:Observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress. "
+        ],
+        "platform serial number": [
+            "?serialNumber",
+            "?observation a sosa:Observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber. "
+        ],
+        "platform device category": [
+            "?deviceCategory",
+            "?observation a sosa:Observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory. "
+        ],
+        "platform name": [
+            "?platformName",
+            "?observation a sosa:Observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName. "
+        ],
+        "smart object name": [
+            "?smartObjectName",
+            "?observation a sosa:Observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. "
+        ]
+    },
+    "sensor": {
+        "name": [
+            "?name",
+            "?sensor a sosa:Sensor. ?sensor foaf:name ?name."
+        ],
+        "observed property": [
+            "?observedProperty",
+            "?sensor a sosa:Sensor. ?sensor sosa:observes ?observedProperty."
+        ],
+        "observations date and time": [
+            "?resultTime",
+            "?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?resultTime. "
+        ],
+        "observations date": [
+            "?date",
+            "?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"/\", STR(month(?dateTime)), \"/\", STR(day(?dateTime))) AS ?date)."
+        ],
+        "observations time": [
+            "?time",
+            "?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time)."
+        ],
+        "observations quality": [
+            "?quality",
+            "?sensor a sosa:Sensor. ?sensor sosa:madeObservation ?observation. ?observation ioeT:quality ?quality. "
+        ],
+        "platform mac address": [
+            "?macAddress",
+            "?sensor a sosa:Sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress. "
+        ],
+        "platform serial number": [
+            "?serialNumber",
+            "?sensor a sosa:Sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber. "
+        ],
+        "platform device category": [
+            "?deviceCategory",
+            "?sensor a sosa:Sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory. "
+        ],
+        "platform name": [
+            "?platformName",
+            "?sensor a sosa:Sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName. "
+        ],
+        "platform manufacturer": [
+            "?manufacturer",
+            "?sensor a sosa:Sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:manufacturer ?manufacturer. "
+        ],
+        "platform product type": [
+            "?productType",
+            "?sensor a sosa:Sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:productType ?productType. "
+        ],
+        "smart object name": [
+            "?smartObjectName",
+            "?sensor a sosa:Sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. "
+        ]
+    },
+    "platform": {
+        "mac address": [
+            "?macAddress",
+            "?platform a sosa:Platform. ?platform ddo:macAddress ?macAddress. "
+        ],
+        "serial number": [
+            "?serialNumber",
+            "?platform a sosa:Platform. ?platform ioeT:serialNumber ?serialNumber. "
+        ],
+        "sensor name": [
+            "?sensorName",
+            "?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName. "
+        ],
+        "observed property": [
+            "?observedProperty",
+            "?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty. "
+        ],
+        "unit": [
+            "?unit",
+            "?platform a sosa:Platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit. "
+        ],
+        "device category": [
+            "?deviceCategory",
+            "?platform a sosa:Platform. ?platform ioeT:deviceCategory ?deviceCategory. "
+        ],
+        "name": [
+            "?name",
+            "?platform a sosa:Platform. ?platform foaf:name ?name. "
+        ],
+        "manufacturer": [
+            "?manufacturer",
+            "?platform a sosa:Platform. ?platform ioeT:manufacturer ?manufacturer. "
+        ],
+        "product type": [
+            "?productType",
+            "?platform a sosa:Platform. ?platform ioeT:productType ?productType. "
+        ],
+        "smart object name": [
+            "?smartObjectName",
+            "?platform a sosa:Platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. "
+        ]
+    },
+    "observable property": {
+        "name": [
+            "?name",
+            "?observableProperty a sosa:ObservableProperty. ?observableProperty foaf:name ?name. "
+        ],
+        "unit": [
+            "?unit",
+            "?observableProperty a sosa:ObservableProperty. ?observableProperty qudt:unit ?unit. "
+        ],
+        "sensor name": [
+            "?sensorName",
+            "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor foaf:name ?sensorName. "
+        ],
+        "platform mac address": [
+            "?macAddress",
+            "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress. "
+        ],
+        "platform serial number": [
+            "?serialNumber",
+            "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber. "
+        ],
+        "platform device category": [
+            "?deviceCategory",
+            "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory. "
+        ],
+        "platform name": [
+            "?platformName",
+            "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName. "
+        ],
+        "platform manufacturer": [
+            "?manufacturer",
+            "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:manufacturer ?manufacturer. "
+        ],
+        "platform product type": [
+            "?productType",
+            "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:productType ?productType. "
+        ],
+        "smart object name": [
+            "?smartObjectName",
+            "?observableProperty a sosa:ObservableProperty. ?observableProperty sosa:isObservedBy ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. "
+        ]
+    },
+    "smart object": {
+        "name": [
+            "?name",
+            "?smartObject a semioe:SmartObject. ?smartObject foaf:name ?name."
+        ],
+        "platform name": [
+            "?platformName",
+            "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform foaf:name ?platformName."
+        ],
+        "mac address": [
+            "?macAddress",
+            "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ddo:macAddress ?macAddress. "
+        ],
+        "serial number": [
+            "?serialNumber",
+            "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:serialNumber ?serialNumber. "
+        ],
+        "sensor name": [
+            "?sensorName",
+            "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor foaf:name ?sensorName. "
+        ],
+        "observed property": [
+            "?observedProperty",
+            "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observedProperty. "
+        ],
+        "unit": [
+            "?unit",
+            "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform sosa:hosts ?sensor. ?sensor sosa:observes ?observableProperty. ?observableProperty qudt:unit ?unit. "
+        ],
+        "device category": [
+            "?deviceCategory",
+            "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:deviceCategory ?deviceCategory. "
+        ],
+        "manufacturer": [
+            "?manufacturer",
+            "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:manufacturer ?manufacturer. "
+        ],
+        "product type": [
+            "?productType",
+            "?smartObject a semioe:SmartObject. ?smartObject ioeT:includes ?platform. ?platform ioeT:productType ?productType. "
+        ]
+    },
+    "result": {
+        "measured value": [
+            "?measurement",
+            "?result a sosa:Result. ?Result sosa:hasSimpleResult ?measurement. "
+        ],
+        "date and time": [
+            "?resultTime",
+            "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:resultTime ?resultTime. "
+        ],
+        "date": [
+            "?date",
+            "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(year(?dateTime)), \"/\", STR(month(?dateTime)), \"/\", STR(day(?dateTime))) AS ?date)."
+        ],
+        "time": [
+            "?time",
+            "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:resultTime ?dateTime. BIND(CONCAT(STR(hours(?dateTime)), \":\", STR(MINUTEs(?dateTime)), \":\", STR(SECONDs(?dateTime))) AS ?time)."
+        ],
+        "quality": [
+            "?quality",
+            "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation ioeT:quality ?quality. "
+        ],
+        "sensor name": [
+            "?sensorName",
+            "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:madeBySensor ?sensor. ?sensor foaf:name ?sensorName. "
+        ],
+        "platform mac address": [
+            "?macAddress",
+            "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ddo:macAddress ?macAddress. "
+        ],
+        "platform serial number": [
+            "?serialNumber",
+            "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:serialNumber ?serialNumber. "
+        ],
+        "platform device category": [
+            "?deviceCategory",
+            "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform ioeT:deviceCategory ?deviceCategory. "
+        ],
+        "platform name": [
+            "?platformName",
+            "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform foaf:name ?platformName. "
+        ],
+        "smart object name": [
+            "?smartObjectName",
+            "?result a sosa:Result. ?result sosa:isResultOf ?observation. ?observation sosa:madeBySensor ?sensor. ?sensor sosa:isHostedBy ?platform. ?platform semioe:includedIn ?smartObject. ?smartObject foaf:name ?smartObjectName. "
+        ]
+    }
+}

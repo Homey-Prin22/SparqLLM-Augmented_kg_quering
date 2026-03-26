@@ -1,0 +1,19 @@
+version: "3"
+
+services:    
+  etl_pipeline:
+    container_name: etl_pipeline
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        version: latest
+    restart: unless-stopped
+    volumes:
+      - ./code-files:/root/etl-pipeline
+    networks:
+      - graphdb_network
+networks:
+  graphdb_network:
+    driver: bridge
+
